@@ -7,7 +7,7 @@ Add a 1-2 line summary of your project here.
 ## Important Links
 
 
-| [Timesheet](https://1sfu-my.sharepoint.com/:x:/r/personal/hamarneh_sfu_ca/Documents/TEACHING/CMPT419_SPRING2026/FOR_STUDENTS/PROJECT_TIMESHEETS/Group_07_Timesheet.xlsx?d=wd0339a3c400c49978be479c8e072e277&csf=1&web=1&e=6efv7P&nav=MTVfezkwRUQ5QjNBLTNGMEUtNDA4OS05QzNBLTQxOUIwMUFGQjBEOH0) | [Slack channel](https://google.com) | [Overleaf report](https://www.overleaf.com/2111222584frqqbprjgrtb#1cc97a) |
+| [Timesheet](https://1sfu-my.sharepoint.com/:x:/r/personal/hamarneh_sfu_ca/Documents/TEACHING/CMPT419_SPRING2026/FOR_STUDENTS/PROJECT_TIMESHEETS/Group_07_Timesheet.xlsx?d=wd0339a3c400c49978be479c8e072e277&csf=1&web=1&e=6efv7P&nav=MTVfezkwRUQ5QjNBLTNGMEUtNDA4OS05QzNBLTQxOUIwMUFGQjBEOH0) | [Slack channel](https://cmpt419spring2026.slack.com/archives/C0AA31YKSH3) | [Overleaf report](https://www.overleaf.com/2111222584frqqbprjgrtb#1cc97a) |
 
 
 
