@@ -1,5 +1,8 @@
 .PHONY: run task1 task2
 
+PYTHONPATH := src
+export PYTHONPATH
+
 run: task2
 
 task1:
