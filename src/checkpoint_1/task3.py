@@ -23,7 +23,8 @@ SCHEDULER_FACTOR = 0.5
 IMAGE_SIZE = (224, 224)
 SEED = 42
 CHECKPOINT_DIR = Path("checkpoints")
-PLOT_PATH = Path("train_curves_ckpt1.png")
+RESULTS_DIR = Path("results")
+PLOT_PATH = RESULTS_DIR / "train_curves_ckpt1.png"
 
 
 def _get_device():
@@ -109,7 +110,9 @@ def plot_curves(history, save_path):
 
 
 @torch.no_grad()
-def evaluate_test_set(model, test_loader, class_to_idx, device, save_path="confusion_matrix_ckpt1.png"):
+def evaluate_test_set(model, test_loader, class_to_idx, device, save_path=None):
+    if save_path is None:
+        save_path = RESULTS_DIR / "confusion_matrix_ckpt1.png"
     model.eval()
     all_preds = []
     all_labels = []
@@ -191,6 +194,7 @@ def main():
 
     best_val_loss = float("inf")
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     best_ckpt = CHECKPOINT_DIR / "cnn_best.pt"
 
     print(f"\n{'='*65}")
