@@ -159,7 +159,9 @@ def sanity_checks_and_preview(base_dir="data"):
             fontsize=16, fontweight="bold", y=1.02,
         )
         plt.tight_layout()
-        preview_path = Path("dataset_preview.png")
+        results_dir = Path("results")
+        results_dir.mkdir(parents=True, exist_ok=True)
+        preview_path = results_dir / "dataset_preview.png"
         plt.savefig(preview_path, dpi=150, bbox_inches="tight")
         plt.close()
         print(f"Saved {preview_path.absolute()}")
