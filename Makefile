@@ -1,12 +1,15 @@
-.PHONY: run task1 task2
+.PHONY: run task1 task2 task3
 
 PYTHONPATH := src
 export PYTHONPATH
 
-run: task2
+run: task3
 
 task1:
 	python src/checkpoint_1/task1.py
 
 task2:
 	python src/checkpoint_1/task2.py
+
+task3:
+	python src/checkpoint_1/task3.py

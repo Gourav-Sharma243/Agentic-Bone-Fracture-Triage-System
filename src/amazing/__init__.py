@@ -1,8 +1,10 @@
 from .augmentations import build_eval_transforms, build_train_transforms
 from .data import BoneFractureDataset, compute_train_mean_std, find_dataset_root, get_dataloaders
+from .model import FractureCNN
 
 __all__ = [
 	"BoneFractureDataset",
+	"FractureCNN",
 	"build_eval_transforms",
 	"build_train_transforms",
 	"compute_train_mean_std",
