@@ -4,17 +4,30 @@ import random
 import shutil
 import zipfile
 from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
+from kaggle.api.kaggle_api_extended import KaggleApi
 
-KAGGLE_API_TOKEN = os.environ.get("KAGGLE_API_TOKEN")
-if not KAGGLE_API_TOKEN and os.path.exists(".env"):
+KAGGLE_USERNAME = os.environ.get("KAGGLE_USERNAME")
+KAGGLE_KEY = os.environ.get("KAGGLE_KEY")
+
+if (not KAGGLE_USERNAME or not KAGGLE_KEY) and os.path.exists(".env"):
     with open(".env") as f:
         for line in f:
-            if "KAGGLE_API_TOKEN" in line and "=" in line:
-                KAGGLE_API_TOKEN = line.split("=", 1)[1].strip().strip('"').strip("'")
-                break
+            if "=" in line:
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key == "KAGGLE_USERNAME":
+                    KAGGLE_USERNAME = value
+                elif key == "KAGGLE_KEY":
+                    KAGGLE_KEY = value
 
-if KAGGLE_API_TOKEN:
-    os.environ["KAGGLE_API_TOKEN"] = KAGGLE_API_TOKEN
+if KAGGLE_USERNAME and KAGGLE_KEY:
+    os.environ["KAGGLE_USERNAME"] = KAGGLE_USERNAME
+    os.environ["KAGGLE_KEY"] = KAGGLE_KEY
 
 
 def _extract_zip_long_paths(zip_path, dest_dir):
@@ -34,15 +47,8 @@ def _extract_zip_long_paths(zip_path, dest_dir):
 
 
 def download_dataset():
-    try:
-        from kaggle.api.kaggle_api_extended import KaggleApi
-        api = KaggleApi()
-        api.authenticate()
-    except Exception as e:
-        print("Error authenticating with Kaggle API:", e)
-        print("If kaggle is not installed, install it using: pip install kaggle")
-        return False
-
+    api = KaggleApi()
+    api.authenticate()
     dataset = "bmadushanirodrigo/fracture-multi-region-x-ray-data"
     path = "data"
 
@@ -72,12 +78,7 @@ def download_dataset():
 
 
 def sanity_checks_and_preview(base_dir="data"):
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        import matplotlib.image as mpimg
-    except ImportError:
+    if plt is None or mpimg is None:
         print("matplotlib is not installed. Skipping preview image generation.")
         print("To generate preview, install matplotlib: pip install matplotlib")
         return

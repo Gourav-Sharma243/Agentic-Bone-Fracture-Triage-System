@@ -1,0 +1,6 @@
+kaggle>=1.6.17
+matplotlib>=3.8.0
+numpy>=1.24.0
+pillow>=9.5.0
+torch>=2.0.0
+torchvision>=0.15.0
