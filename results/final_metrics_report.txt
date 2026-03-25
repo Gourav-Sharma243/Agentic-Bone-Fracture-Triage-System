@@ -1,0 +1,46 @@
+Checkpoint 1 — Final Evaluation Metrics
+============================================================
+Classes: ['not fractured', 'fractured']
+
+CNN Baseline
+------------------------------------------------------------
+Accuracy: 0.9012
+AUC-ROC : 0.9592
+
+Classification Report:
+               precision    recall  f1-score   support
+
+not fractured     0.8949    0.9216    0.9081       268
+    fractured     0.9087    0.8782    0.8932       238
+
+     accuracy                         0.9012       506
+    macro avg     0.9018    0.8999    0.9006       506
+ weighted avg     0.9014    0.9012    0.9011       506
+
+Confusion Matrix:
+[[247  21]
+ [ 29 209]]
+
+ResNet-18 Fine-Tune
+------------------------------------------------------------
+Accuracy: 0.9862
+AUC-ROC : 0.9994
+
+Classification Report:
+               precision    recall  f1-score   support
+
+not fractured     0.9745    1.0000    0.9871       268
+    fractured     1.0000    0.9706    0.9851       238
+
+     accuracy                         0.9862       506
+    macro avg     0.9873    0.9853    0.9861       506
+ weighted avg     0.9865    0.9862    0.9862       506
+
+Confusion Matrix:
+[[268   0]
+ [  7 231]]
+
+Summary Comparison
+------------------------------------------------------------
+Better accuracy: ResNet-18
+Better AUC-ROC : ResNet-18
