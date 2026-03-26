@@ -114,8 +114,7 @@ But the ResNet-18 result was clearly stronger giving us better accuracy, better 
 
 ## Future work
 
-Checkpoint 1 only covered fracture classification.  
-The next checkpoint will build the larger system around this model.
+Checkpoint 1 only covered fracture classification ,the next checkpoint will build the larger system around this model.
 
 We plan to add:
 
@@ -124,8 +123,7 @@ We plan to add:
 - routing for **normal**, **borderline**, and **fracture** cases  
 - a front end so the workflow can be tested in real time  
 
-Later, the system will also connect to medical tools and references.  
-That will help generate better reports and support triage decisions.
+Later, the system will also connect to medical tools and references.
 
 ---
 
