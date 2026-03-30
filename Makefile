@@ -19,3 +19,7 @@ task4:
 
 task5: 
 	python src/checkpoint_1/task5.py
+
+c2_task2:
+	python src/checkpoint_2/task2.py
+
