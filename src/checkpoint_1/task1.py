@@ -8,13 +8,15 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
-from kaggle.api.kaggle_api_extended import KaggleApi
 
 KAGGLE_USERNAME = os.environ.get("KAGGLE_USERNAME")
 KAGGLE_KEY = os.environ.get("KAGGLE_KEY")
 
-if (not KAGGLE_USERNAME or not KAGGLE_KEY) and os.path.exists(".env"):
-    with open(".env") as f:
+ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+
+
+if (not KAGGLE_USERNAME or not KAGGLE_KEY) and ENV_PATH.exists():
+    with open(ENV_PATH, "r", encoding="utf-8") as f:
         for line in f:
             if "=" in line:
                 key, value = line.split("=", 1)
@@ -24,6 +26,7 @@ if (not KAGGLE_USERNAME or not KAGGLE_KEY) and os.path.exists(".env"):
                     KAGGLE_USERNAME = value
                 elif key == "KAGGLE_KEY":
                     KAGGLE_KEY = value
+
 
 if KAGGLE_USERNAME and KAGGLE_KEY:
     os.environ["KAGGLE_USERNAME"] = KAGGLE_USERNAME
@@ -47,6 +50,7 @@ def _extract_zip_long_paths(zip_path, dest_dir):
 
 
 def download_dataset():
+    from kaggle.api.kaggle_api_extended import KaggleApi
     api = KaggleApi()
     api.authenticate()
     dataset = "bmadushanirodrigo/fracture-multi-region-x-ray-data"
