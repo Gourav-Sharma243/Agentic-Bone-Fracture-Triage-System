@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Bone Fracture Triage</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <h1>Agentic Bone Fracture Triage</h1>
+
+    <section class="card">
+      <h2>Upload X-ray</h2>
+      <form id="upload-form">
+        <input type="file" id="image-input" name="image" accept="image/*" required />
+        <button type="submit">Analyze</button>
+      </form>
+      <p id="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+      <pre id="results-panel">No analysis yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Audit Log</h2>
+      <button id="load-audit-btn" type="button">Refresh Audit Log</button>
+      <pre id="audit-panel">No audit entries loaded.</pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
