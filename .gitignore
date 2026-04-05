@@ -161,3 +161,4 @@ cython_debug/
 
 # Data
 data/
+checkpoints/resnet18_best.pt
