@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request
 
 from .services import (
     analyze_file,
@@ -9,27 +9,21 @@ from .services import (
 
 
 def create_app() -> Flask:
-    app = Flask(
-        __name__,
-        template_folder="templates",
-        static_folder="static",
-    )
+    app = Flask(__name__)
 
     device = get_device()
-    model = load_model(device)
-
-    @app.route("/")
-    def index():
-        return render_template("index.html")
+    model, mean, std = load_model(device)
 
     @app.route("/api/health", methods=["GET"])
     def health():
         return jsonify({
             "status": "ok",
             "device": str(device),
+            "model_checkpoint": "checkpoints/resnet18_best.pt",
         })
 
     @app.route("/api/analyze", methods=["POST"])
+    @app.route("/api/analyse", methods=["POST"])
     def analyze():
         if "image" not in request.files:
             return jsonify({
@@ -46,8 +40,19 @@ def create_app() -> Flask:
             }), 400
 
         try:
-            result = analyze_file(file, model=model, device=device)
+            result = analyze_file(
+                file,
+                model=model,
+                device=device,
+                mean=mean,
+                std=std,
+            )
             return jsonify(result)
+        except ValueError as exc:
+            return jsonify({
+                "success": False,
+                "error": str(exc),
+            }), 400
         except Exception as exc:
             return jsonify({
                 "success": False,
