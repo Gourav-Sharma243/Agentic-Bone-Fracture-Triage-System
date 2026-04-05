@@ -34,7 +34,39 @@ CNN_CKPT = CHECKPOINT_DIR / "cnn_best.pt"
 def _get_device():
     if torch.cuda.is_available():
         return torch.device("cuda")
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return torch.device("mps")
     return torch.device("cpu")
+
+
+def _get_num_workers():
+    cpu_count = os.cpu_count() or 2
+    if cpu_count <= 2:
+        return 0
+    return min(4, cpu_count // 2)
+
+
+def _configure_runtime(device):
+    if hasattr(torch, "set_float32_matmul_precision"):
+        torch.set_float32_matmul_precision("high")
+
+    if device.type == "cpu":
+        torch.set_num_threads(max(1, (os.cpu_count() or 2) - 1))
+
+
+def _move_images(images, device):
+    non_blocking = device.type == "cuda"
+    if device.type == "cuda":
+        return images.to(
+            device,
+            non_blocking=non_blocking,
+            memory_format=torch.channels_last,
+        )
+    return images.to(device, non_blocking=non_blocking)
+
+
+def _move_labels(labels, device):
+    return labels.to(device, non_blocking=(device.type == "cuda"))
 
 
 def train_one_epoch(model, loader, criterion, optimizer, device):
@@ -44,7 +76,8 @@ def train_one_epoch(model, loader, criterion, optimizer, device):
     total = 0
 
     for images, labels in loader:
-        images, labels = images.to(device), labels.to(device)
+        images = _move_images(images, device)
+        labels = _move_labels(labels, device)
 
         optimizer.zero_grad()
         outputs = model(images)
@@ -68,7 +101,8 @@ def evaluate(model, loader, criterion, device):
     total = 0
 
     for images, labels in loader:
-        images, labels = images.to(device), labels.to(device)
+        images = _move_images(images, device)
+        labels = _move_labels(labels, device)
 
         outputs = model(images)
         loss = criterion(outputs, labels)
@@ -145,7 +179,7 @@ def evaluate_test_set(model, test_loader, class_to_idx, device,
     all_labels = []
 
     for images, labels in test_loader:
-        images = images.to(device)
+        images = _move_images(images, device)
         outputs = model(images)
         _, predicted = outputs.max(1)
         all_preds.extend(predicted.cpu().numpy())
@@ -196,7 +230,10 @@ def evaluate_test_set(model, test_loader, class_to_idx, device,
 
 def main():
     device = _get_device()
+    _configure_runtime(device)
+    num_workers = _get_num_workers()
     print(f"Device: {device}")
+    print(f"DataLoader workers: {num_workers}")
 
 
     print("Loading data pipeline …")
@@ -204,7 +241,7 @@ def main():
         root_dir=None,
         batch_size=BATCH_SIZE,
         image_size=IMAGE_SIZE,
-        num_workers=0,
+        num_workers=num_workers,
         seed=SEED,
         augment=True,
     )
@@ -214,6 +251,8 @@ def main():
 
 
     model = FractureResNet18(num_classes=num_classes, freeze_backbone=True).to(device)
+    if device.type == "cuda":
+        model = model.to(memory_format=torch.channels_last)
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     total = sum(p.numel() for p in model.parameters())
     print(f"Model parameters: {total:,} total, {trainable:,} trainable (backbone frozen)")
