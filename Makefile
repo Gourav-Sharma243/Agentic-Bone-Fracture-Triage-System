@@ -3,7 +3,7 @@
 PYTHONPATH := src
 export PYTHONPATH
 
-run: task2
+run: task3
 
 task1:
 	python src/checkpoint_1/task1.py

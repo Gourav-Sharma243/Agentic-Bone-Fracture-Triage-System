@@ -1,0 +1,10 @@
+{
+  "optimal_threshold": 0.7494622468948364,
+  "sensitivity": 0.9603658536585366,
+  "specificity": 0.9979674796747967,
+  "target_sensitivity": 0.95,
+  "youden_threshold": 0.3279077708721161,
+  "youden_sensitivity": 0.9878048780487805,
+  "youden_specificity": 0.9878048780487805,
+  "auc_roc": 0.9989279694626214
+}
