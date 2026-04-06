@@ -1,4 +1,4 @@
-.PHONY: run task1 task2 task3
+.PHONY: run task1 task2 task3 task4 task5 c2_task2 c2_gradcam
 
 PYTHONPATH := src
 export PYTHONPATH
@@ -23,8 +23,11 @@ task5:
 c2_task2:
 	python src/checkpoint_2/task2.py
 
+c2_gradcam:
+	python src/checkpoint_2/gradcam_demo.py
+
 c2_task4:
 	python src/checkpoint_2/task4.py
-
+	
 c2_task5:
 	python src/checkpoint_2/task5.py
