@@ -30,5 +30,4 @@ c2_task4:
 	python src/checkpoint_2/task4.py
 	
 c2_task5:
-	python src/checkpoint_2/task5.pyc2_gradcam:
-	python src/checkpoint_2/gradcam_demo.py
+	python src/checkpoint_2/task5.py
