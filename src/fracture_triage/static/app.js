@@ -1,8 +1,12 @@
-const uploadForm = document.getElementById("upload-form");
+﻿const uploadForm = document.getElementById("upload-form");
 const imageInput = document.getElementById("image-input");
 const fileNameEl = document.getElementById("file-name");
+const fileDropzone = document.getElementById("file-dropzone");
 const statusBanner = document.getElementById("status-banner");
 const apiStatusBadge = document.getElementById("api-status-badge");
+const imagePreview = document.getElementById("image-preview");
+const previewEmpty = document.getElementById("preview-empty");
+const primaryButton = uploadForm.querySelector('button[type="submit"]');
 
 const emptyState = document.getElementById("empty-state");
 const resultsContent = document.getElementById("results-content");
@@ -14,9 +18,6 @@ const thresholdUsedEl = document.getElementById("threshold-used");
 const bodyPartEl = document.getElementById("body-part");
 const requestIdEl = document.getElementById("request-id");
 const recommendationEl = document.getElementById("recommendation");
-const notesListEl = document.getElementById("notes-list");
-const gradcamStatusEl = document.getElementById("gradcam-status");
-const mcpResultsEl = document.getElementById("mcp-results");
 
 const loadAuditBtn = document.getElementById("load-audit-btn");
 const auditEmptyState = document.getElementById("audit-empty-state");
@@ -24,22 +25,46 @@ const auditTableWrap = document.getElementById("audit-table-wrap");
 const auditTbody = document.getElementById("audit-tbody");
 
 imageInput.addEventListener("change", () => {
-  fileNameEl.textContent = imageInput.files.length
-    ? imageInput.files[0].name
-    : "No file selected";
+  syncSelectedFile();
+});
+
+["dragenter", "dragover"].forEach((eventName) => {
+  fileDropzone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    fileDropzone.classList.add("is-active");
+  });
+});
+
+["dragleave", "drop"].forEach((eventName) => {
+  fileDropzone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    fileDropzone.classList.remove("is-active");
+  });
+});
+
+fileDropzone.addEventListener("drop", (event) => {
+  const files = event.dataTransfer?.files;
+  if (!files || !files.length) {
+    return;
+  }
+
+  imageInput.files = files;
+  syncSelectedFile();
 });
 
 uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!imageInput.files.length) {
-    setStatus("Please choose an image first.", "error");
+    setStatus("Choose an image from your computer first.", "info");
+    imageInput.click();
     return;
   }
 
   const formData = new FormData();
   formData.append("image", imageInput.files[0]);
 
+  setBusyState(true);
   setStatus("Analyzing image...", "info");
 
   try {
@@ -60,6 +85,8 @@ uploadForm.addEventListener("submit", async (event) => {
     loadAuditLog();
   } catch (error) {
     setStatus(`Request failed: ${error}`, "error");
+  } finally {
+    setBusyState(false);
   }
 });
 
@@ -79,6 +106,29 @@ async function checkApiHealth() {
   }
 
   apiStatusBadge.textContent = "API unavailable";
+}
+
+function setBusyState(isBusy) {
+  primaryButton.disabled = isBusy;
+  primaryButton.textContent = isBusy ? "Analyzing..." : "Analyze Image";
+}
+
+function syncSelectedFile() {
+  const file = imageInput.files[0];
+  fileNameEl.textContent = file ? file.name : "No file selected";
+
+  if (!file) {
+    imagePreview.src = "";
+    imagePreview.classList.add("hidden");
+    previewEmpty.classList.remove("hidden");
+    return;
+  }
+
+  const previewUrl = URL.createObjectURL(file);
+  imagePreview.src = previewUrl;
+  imagePreview.classList.remove("hidden");
+  previewEmpty.classList.add("hidden");
+  imagePreview.onload = () => URL.revokeObjectURL(previewUrl);
 }
 
 function setStatus(message, type) {
@@ -110,30 +160,6 @@ function renderReport(payload) {
   bodyPartEl.textContent = report.body_part || "unknown";
   requestIdEl.textContent = payload.request_id || "—";
   recommendationEl.textContent = report.recommendation || "—";
-
-  notesListEl.innerHTML = "";
-  const notes = Array.isArray(report.notes) ? report.notes : [];
-  if (!notes.length) {
-    const li = document.createElement("li");
-    li.textContent = "No notes available.";
-    notesListEl.appendChild(li);
-  } else {
-    notes.forEach((note) => {
-      const li = document.createElement("li");
-      li.textContent = note;
-      notesListEl.appendChild(li);
-    });
-  }
-
-  gradcamStatusEl.textContent = report.gradcam_image_url
-    ? `Available at: ${report.gradcam_image_url}`
-    : "Not integrated yet.";
-
-  const mcpResults = report.mcp_results || {};
-  const hasMcpResults = Object.keys(mcpResults).length > 0;
-  mcpResultsEl.textContent = hasMcpResults
-    ? JSON.stringify(mcpResults, null, 2)
-    : "No MCP data returned.";
 }
 
 async function loadAuditLog() {
@@ -194,10 +220,12 @@ function formatTime(value) {
   if (!value) {
     return "—";
   }
+
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) {
     return value;
   }
+
   return date.toLocaleString();
 }
 
@@ -205,6 +233,7 @@ function capitalize(value) {
   if (!value || typeof value !== "string") {
     return "—";
   }
+
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 

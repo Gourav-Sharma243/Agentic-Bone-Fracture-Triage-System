@@ -1,1 +1,241 @@
-[]
+[
+  {
+    "request_id": "613f7343-2426-4542-aa0f-ddd5ebba9486",
+    "timestamp_utc": "2026-04-07T04:42:56.575774+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "0.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.988102,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": []
+  },
+  {
+    "request_id": "00754308-6fe6-4449-9eb7-4f4b0a9ce12e",
+    "timestamp_utc": "2026-04-07T06:46:02.615085+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "fracture.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.943312,
+    "threshold_used": 0.95282,
+    "triage_level": "borderline",
+    "mcp_calls": []
+  },
+  {
+    "timestamp": "2026-04-07T07:01:33.587843+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='clinicaltables.nlm.nih.gov', port=443): Max retries exceeded with url: /api/icd10cm/v3/search?sf=code%2Cname&terms=fracture+bone&maxList=5 (Caused by ProxyError('Unable to co",
+    "elapsed_ms": 2058.8
+  },
+  {
+    "timestamp": "2026-04-07T07:01:35.629160+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='eutils.ncbi.nlm.nih.gov', port=443): Max retries exceeded with url: /entrez/eutils/esearch.fcgi?db=pubmed&term=bone+fracture+diagnosis+treatment&retmax=3&retmode=json&sort=re",
+    "elapsed_ms": 2039.7
+  },
+  {
+    "timestamp": "2026-04-07T07:01:37.686227+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='api.fda.gov', port=443): Max retries exceeded with url: /drug/label.json?search=openfda.generic_name%3A%22ibuprofen%22%2Bopenfda.brand_name%3A%22ibuprofen%22&limit=2 (Caused ",
+    "elapsed_ms": 2042.8
+  },
+  {
+    "request_id": "73bf2c6b-d227-4648-a6ea-29d5b2871051",
+    "timestamp_utc": "2026-04-07T07:01:37.700278+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "0.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.988102,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "95177172-b90f-44e4-987b-a6bfa08bb096",
+    "timestamp_utc": "2026-04-07T07:02:29.449636+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "0.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.988102,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "c1959e95-725d-474f-93f3-7ff3bd84378c",
+    "timestamp_utc": "2026-04-07T07:41:04.621678+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "0.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.988102,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "6727aaa1-e760-4b98-967e-292ac844eda5",
+    "timestamp_utc": "2026-04-07T07:44:10.762221+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "0.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.988102,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "0550e6ea-5a1f-455e-89b8-5b34fc6af3ae",
+    "timestamp_utc": "2026-04-07T07:51:35.623624+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "download.jfif",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.999845,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "4783e602-21b2-458b-9c90-e50dfa64657d",
+    "timestamp_utc": "2026-04-07T07:52:26.077944+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "download.jfif",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.999845,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "e4a94c83-e00e-4453-bc21-8da289c28596",
+    "timestamp_utc": "2026-04-07T07:52:52.632740+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "fracture.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.943312,
+    "threshold_used": 0.95282,
+    "triage_level": "borderline",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "de0a18d6-df9d-43b2-b528-31c8d55d3516",
+    "timestamp_utc": "2026-04-07T07:53:45.599995+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "3-rotated2-rotated3-rotated1-rotated1.jpg",
+    "predicted_class": "not fractured",
+    "fracture_probability": 2.4e-05,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "mcp_calls": [
+      "icd10",
+      "pubmed"
+    ]
+  },
+  {
+    "request_id": "f8766d49-2eee-4296-a33c-01d1cd7be011",
+    "timestamp_utc": "2026-04-07T07:57:52.514897+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "2-rotated3-rotated1-rotated3.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "410e8225-f9de-4f79-aae2-6a0f15386d8c",
+    "timestamp_utc": "2026-04-07T07:58:55.460656+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "3-rotated1-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "410203f2-35fe-4ca2-8647-82790447924b",
+    "timestamp_utc": "2026-04-07T08:04:34.558358+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "fracture.png",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.943312,
+    "threshold_used": 0.95282,
+    "triage_level": "borderline",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  },
+  {
+    "request_id": "fb652261-74ff-4e4c-aee8-f155fc00d8ec",
+    "timestamp_utc": "2026-04-07T08:08:00.779870+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "download.jfif",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.999845,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "mcp_calls": [
+      "icd10",
+      "pubmed",
+      "fda_drugs"
+    ]
+  }
+]

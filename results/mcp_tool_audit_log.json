@@ -1,0 +1,258 @@
+[
+  {
+    "timestamp": "2026-04-07T07:02:25.350690+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='clinicaltables.nlm.nih.gov', port=443): Max retries exceeded with url: /api/icd10cm/v3/search?sf=code%2Cname&terms=fracture+bone&maxList=5 (Caused by ProxyError('Unable to co",
+    "elapsed_ms": 2057.3
+  },
+  {
+    "timestamp": "2026-04-07T07:02:27.406284+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='eutils.ncbi.nlm.nih.gov', port=443): Max retries exceeded with url: /entrez/eutils/esearch.fcgi?db=pubmed&term=bone+fracture+diagnosis+treatment&retmax=3&retmode=json&sort=re",
+    "elapsed_ms": 2054.5
+  },
+  {
+    "timestamp": "2026-04-07T07:02:29.441111+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='api.fda.gov', port=443): Max retries exceeded with url: /drug/label.json?search=openfda.generic_name%3A%22ibuprofen%22%2Bopenfda.brand_name%3A%22ibuprofen%22&limit=2 (Caused ",
+    "elapsed_ms": 2024.7
+  },
+  {
+    "timestamp": "2026-04-07T07:41:00.520268+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='clinicaltables.nlm.nih.gov', port=443): Max retries exceeded with url: /api/icd10cm/v3/search?sf=code%2Cname&terms=fracture+bone&maxList=5 (Caused by ProxyError('Unable to co",
+    "elapsed_ms": 2079.0
+  },
+  {
+    "timestamp": "2026-04-07T07:41:02.558125+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='eutils.ncbi.nlm.nih.gov', port=443): Max retries exceeded with url: /entrez/eutils/esearch.fcgi?db=pubmed&term=bone+fracture+diagnosis+treatment&retmax=3&retmode=json&sort=re",
+    "elapsed_ms": 2025.2
+  },
+  {
+    "timestamp": "2026-04-07T07:41:04.607470+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='api.fda.gov', port=443): Max retries exceeded with url: /drug/label.json?search=openfda.generic_name%3A%22ibuprofen%22%2Bopenfda.brand_name%3A%22ibuprofen%22&limit=2 (Caused ",
+    "elapsed_ms": 2036.8
+  },
+  {
+    "timestamp": "2026-04-07T07:44:06.622112+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='clinicaltables.nlm.nih.gov', port=443): Max retries exceeded with url: /api/icd10cm/v3/search?sf=code%2Cname&terms=fracture+bone&maxList=5 (Caused by ProxyError('Unable to co",
+    "elapsed_ms": 2063.2
+  },
+  {
+    "timestamp": "2026-04-07T07:44:08.683656+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='eutils.ncbi.nlm.nih.gov', port=443): Max retries exceeded with url: /entrez/eutils/esearch.fcgi?db=pubmed&term=bone+fracture+diagnosis+treatment&retmax=3&retmode=json&sort=re",
+    "elapsed_ms": 2041.5
+  },
+  {
+    "timestamp": "2026-04-07T07:44:10.744226+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "error",
+    "response_summary": "HTTPSConnectionPool(host='api.fda.gov', port=443): Max retries exceeded with url: /drug/label.json?search=openfda.generic_name%3A%22ibuprofen%22%2Bopenfda.brand_name%3A%22ibuprofen%22&limit=2 (Caused ",
+    "elapsed_ms": 2045.8
+  },
+  {
+    "timestamp": "2026-04-07T07:51:31.952881+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 1207.1
+  },
+  {
+    "timestamp": "2026-04-07T07:51:34.620429+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 2654.0
+  },
+  {
+    "timestamp": "2026-04-07T07:51:35.600949+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 945.2
+  },
+  {
+    "timestamp": "2026-04-07T07:52:23.010696+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 888.3
+  },
+  {
+    "timestamp": "2026-04-07T07:52:25.273743+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 2249.5
+  },
+  {
+    "timestamp": "2026-04-07T07:52:26.063882+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 761.3
+  },
+  {
+    "timestamp": "2026-04-07T07:52:48.692105+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 907.9
+  },
+  {
+    "timestamp": "2026-04-07T07:52:51.433125+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 2720.2
+  },
+  {
+    "timestamp": "2026-04-07T07:52:52.617070+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 1045.1
+  },
+  {
+    "timestamp": "2026-04-07T07:53:43.335476+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 1067.0
+  },
+  {
+    "timestamp": "2026-04-07T07:53:45.584430+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 2235.8
+  },
+  {
+    "timestamp": "2026-04-07T07:57:49.805988+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 791.5
+  },
+  {
+    "timestamp": "2026-04-07T07:57:51.741785+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1921.7
+  },
+  {
+    "timestamp": "2026-04-07T07:57:52.498386+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 742.8
+  },
+  {
+    "timestamp": "2026-04-07T07:58:52.715363+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 759.1
+  },
+  {
+    "timestamp": "2026-04-07T07:58:54.615159+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1883.0
+  },
+  {
+    "timestamp": "2026-04-07T07:58:55.444526+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 807.4
+  },
+  {
+    "timestamp": "2026-04-07T08:04:32.026008+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 764.9
+  },
+  {
+    "timestamp": "2026-04-07T08:04:33.753407+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1711.1
+  },
+  {
+    "timestamp": "2026-04-07T08:04:34.545356+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 775.7
+  },
+  {
+    "timestamp": "2026-04-07T08:07:58.146611+00:00",
+    "tool": "ICD-10",
+    "query": "fracture bone",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 647.7
+  },
+  {
+    "timestamp": "2026-04-07T08:08:00.092223+00:00",
+    "tool": "PubMed",
+    "query": "bone fracture diagnosis treatment",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1932.8
+  },
+  {
+    "timestamp": "2026-04-07T08:08:00.765481+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 662.1
+  }
+]
