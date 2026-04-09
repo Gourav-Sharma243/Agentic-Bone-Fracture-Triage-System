@@ -14,7 +14,7 @@ from torchvision import transforms
 from amazing import FractureResNet18
 from amazing.gradcam import GradCAM
 from checkpoint_2.agent import TriageAgent
-from checkpoint_2.mcp_tools import MCPToolkit
+from checkpoint_2.mcp_client import SSEMCPClient
 from .report_generator import generate_triage_report
 
 
@@ -25,13 +25,11 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 RESNET_CKPT = CHECKPOINT_DIR / "resnet18_best.pt"
 THRESHOLD_JSON = RESULTS_DIR / "optimal_threshold.json"
 AUDIT_LOG_JSON = RESULTS_DIR / "mcp_audit_log.json"
-MCP_TOOL_AUDIT_LOG_JSON = RESULTS_DIR / "mcp_tool_audit_log.json"
 
 IMAGE_SIZE = (224, 224)
-GRADCAM_OVERLAY_DIR = RESULTS_DIR / "gradcam_overlays"
 
 _GRADCAM_BY_MODEL_ID: dict[int, GradCAM] = {}
-_MCP_TOOLKIT: MCPToolkit | None = None
+_MCP_CLIENT: SSEMCPClient | None = None
 
 
 def get_device() -> torch.device:
@@ -45,41 +43,13 @@ def get_gradcam(model: FractureResNet18) -> GradCAM:
     return _GRADCAM_BY_MODEL_ID[model_id]
 
 
-def get_mcp_toolkit() -> MCPToolkit:
-    global _MCP_TOOLKIT
-    if _MCP_TOOLKIT is None:
-        _MCP_TOOLKIT = MCPToolkit(audit_path=MCP_TOOL_AUDIT_LOG_JSON)
-    return _MCP_TOOLKIT
-
-
-class MCPToolkitAgentAdapter:
-    def __init__(self, toolkit: MCPToolkit):
-        self.toolkit = toolkit
-
-    def available_tools(self) -> list[dict]:
-        return [
-            {
-                "name": "lookup_icd10",
-                "description": "Look up ICD-10 fracture diagnosis codes.",
-            },
-            {
-                "name": "search_pubmed",
-                "description": "Search PubMed for fracture-related literature.",
-            },
-            {
-                "name": "search_fda_drugs",
-                "description": "Search openFDA for pain-management drug labels.",
-            },
-        ]
-
-    def call_tool(self, tool_name: str, **kwargs):
-        if tool_name == "lookup_icd10":
-            return self.toolkit.lookup_icd10(**kwargs)
-        if tool_name == "search_pubmed":
-            return self.toolkit.search_pubmed(**kwargs)
-        if tool_name == "search_fda_drugs":
-            return self.toolkit.search_fda_drugs(**kwargs)
-        raise ValueError(f"Unsupported tool: {tool_name}")
+def get_mcp_client() -> SSEMCPClient:
+    """Singleton SSE MCP client — connects to the MCP server on first use."""
+    global _MCP_CLIENT
+    if _MCP_CLIENT is None:
+        _MCP_CLIENT = SSEMCPClient(server_url="http://127.0.0.1:8001/sse")
+        _MCP_CLIENT.connect()
+    return _MCP_CLIENT
 
 
 def load_threshold_info() -> dict:
@@ -229,6 +199,14 @@ def _image_to_data_url(image_array: np.ndarray) -> str:
     return f"data:image/png;base64,{encoded}"
 
 
+def _image_to_b64(image_array: np.ndarray) -> str:
+    """Convert numpy array to a plain base64 string (no data-URL prefix)."""
+    image = Image.fromarray(image_array)
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    return base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+
 def generate_gradcam_overlay(
     model: FractureResNet18,
     image_tensor: torch.Tensor,
@@ -243,33 +221,13 @@ def generate_gradcam_overlay(
 
     return {
         "gradcam_image_url": _image_to_data_url(overlay),
+        "gradcam_b64": _image_to_b64(overlay),
+        "original_b64": _image_to_b64(original_image),
         "gradcam_meta": {
             "target_class_index": class_index,
             "target_class_probability": round(float(class_probability), 6),
         },
     }
-
-
-def run_mcp_enrichment(
-    triage_level: str,
-    predicted_class: str,
-    body_part: str,
-) -> dict:
-    toolkit = get_mcp_toolkit()
-    region_query = body_part if body_part != "unknown" else "bone"
-
-    results = {
-        "icd10": toolkit.lookup_icd10(f"fracture {region_query}", max_results=5),
-        "pubmed": toolkit.search_pubmed(
-            f"{region_query} fracture diagnosis treatment",
-            max_results=3,
-        ),
-    }
-
-    if triage_level == "fracture" or predicted_class == "fractured":
-        results["fda_drugs"] = toolkit.search_fda_drugs("ibuprofen", limit=2)
-
-    return results
 
 
 def build_triage_meta(fracture_probability: float, threshold_used: float) -> dict:
@@ -317,16 +275,18 @@ def run_agent_enrichment(
     predicted_class: str,
     body_part: str,
     threshold_used: float,
-    mcp_results: dict,
     triage_meta: dict,
+    image_b64: str | None = None,
+    gradcam_b64: str | None = None,
 ) -> dict:
-    toolkit = get_mcp_toolkit()
+    """Run the Gemini-powered triage agent via the real MCP client."""
     api_key = os.getenv("GEMINI_API_KEY")
 
     if api_key:
         try:
+            mcp_client = get_mcp_client()
             agent = TriageAgent(
-                mcp_client=MCPToolkitAgentAdapter(toolkit),
+                mcp_client=mcp_client,
                 api_key=api_key,
             )
             return agent.analyze(
@@ -335,18 +295,21 @@ def run_agent_enrichment(
                     "predicted_class": predicted_class,
                     "body_region": body_part,
                     "threshold": threshold_used,
-                }
+                },
+                image_b64=image_b64,
+                gradcam_b64=gradcam_b64,
             )
         except Exception as exc:
             return {
                 "agent_reasoning": "Agent execution failed; using deterministic backend fallback.",
+                "body_part": body_part,
                 "tool_calls": [],
-                "tool_results": mcp_results,
+                "tool_results": {},
                 "clinical_report": build_fallback_clinical_report(
                     predicted_class=predicted_class,
                     fracture_probability=fracture_probability,
                     triage_meta=triage_meta,
-                    mcp_results=mcp_results,
+                    mcp_results={},
                 ),
                 "triage": triage_meta,
                 "error": str(exc),
@@ -354,13 +317,14 @@ def run_agent_enrichment(
 
     return {
         "agent_reasoning": "Gemini API key not configured; using deterministic backend fallback.",
+        "body_part": body_part,
         "tool_calls": [],
-        "tool_results": mcp_results,
+        "tool_results": {},
         "clinical_report": build_fallback_clinical_report(
             predicted_class=predicted_class,
             fracture_probability=fracture_probability,
             triage_meta=triage_meta,
-            mcp_results=mcp_results,
+            mcp_results={},
         ),
         "triage": triage_meta,
     }
@@ -389,7 +353,6 @@ def analyze_file(
     triage_level = determine_triage_level(fracture_probability, threshold_used)
     recommendation = get_recommendation(triage_level)
     request_id = str(uuid.uuid4())
-    body_part = "unknown"
     triage_meta = build_triage_meta(fracture_probability, threshold_used)
 
     gradcam_payload = generate_gradcam_overlay(
@@ -398,28 +361,17 @@ def analyze_file(
         original_image=original_image,
     )
 
-    try:
-        mcp_results = run_mcp_enrichment(
-            triage_level=triage_level,
-            predicted_class=predicted_class,
-            body_part=body_part,
-        )
-        mcp_note = "MCP reference lookups completed."
-    except Exception as exc:
-        mcp_results = {
-            "error": "MCP enrichment unavailable",
-            "details": str(exc),
-        }
-        mcp_note = "MCP enrichment failed during this request."
-
     agent_payload = run_agent_enrichment(
         fracture_probability=fracture_probability,
         predicted_class=predicted_class,
-        body_part=body_part,
+        body_part="unknown",
         threshold_used=threshold_used,
-        mcp_results=mcp_results,
         triage_meta=triage_meta,
+        image_b64=gradcam_payload["original_b64"],
+        gradcam_b64=gradcam_payload["gradcam_b64"],
     )
+
+    body_part = agent_payload.get("body_part", "unknown")
 
     report = generate_triage_report(
         image_filename=file_storage.filename or "uploaded_image",
@@ -430,7 +382,7 @@ def analyze_file(
         predicted_class=predicted_class,
         body_part=body_part,
         gradcam_image_url=gradcam_payload["gradcam_image_url"],
-        mcp_results=mcp_results,
+        mcp_results=agent_payload.get("tool_results", {}),
         triage_meta=agent_payload.get("triage", triage_meta),
         agent={
             "reasoning": agent_payload.get("agent_reasoning", ""),
@@ -438,10 +390,9 @@ def analyze_file(
             "clinical_report": agent_payload.get("clinical_report", ""),
         },
         notes=[
-            "This backend currently performs binary fracture triage only.",
-            "Body-part detection still needs teammate integration.",
-            "Grad-CAM and MCP enrichment are now surfaced by the backend response.",
-            mcp_note,
+            "MCP tool calls executed via SSE transport to the MCP server.",
+            "Body part identified by Gemini from the X-ray image.",
+            "Grad-CAM and clinical report generated with image context.",
         ],
     )
     report["gradcam_meta"] = gradcam_payload["gradcam_meta"]
@@ -458,7 +409,8 @@ def analyze_file(
         "fracture_probability": round(fracture_probability, 6),
         "threshold_used": round(threshold_used, 6),
         "triage_level": triage_level,
-        "mcp_calls": list(mcp_results.keys()) if isinstance(mcp_results, dict) else [],
+        "body_part": body_part,
+        "mcp_tools_called": [c.get("tool", "") for c in agent_payload.get("tool_calls", [])],
     }
     append_audit_log(audit_entry)
 

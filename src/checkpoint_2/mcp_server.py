@@ -22,6 +22,8 @@ mcp = FastMCP(
         "Use search_pubmed for literature, lookup_icd10 for diagnosis codes, "
         "and search_fda_drugs for medication information."
     ),
+    host="127.0.0.1",
+    port=8001,
 )
 
 _audit = AuditLogger()
@@ -79,4 +81,12 @@ def get_tool_registry() -> str:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    import sys as _sys
+
+    _transport = _sys.argv[1] if len(_sys.argv) > 1 else "sse"
+
+    if _transport == "sse":
+        print("Starting MCP server on http://127.0.0.1:8001 (SSE transport)")
+        mcp.run(transport="sse")
+    else:
+        mcp.run(transport="stdio")

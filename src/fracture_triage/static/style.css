@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #07111f;
   --bg-deep: #030914;
   --panel: rgba(12, 24, 44, 0.78);
@@ -657,4 +657,243 @@ pre {
   .secondary-btn {
     width: 100%;
   }
+
+  .gradcam-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mcp-results-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+
+.badge-ok {
+  background: var(--accent-soft) !important;
+  color: #dcfce7 !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+}
+
+.badge-err {
+  background: var(--danger-soft) !important;
+  color: #fee2e2 !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+}
+
+
+.gradcam-panel {
+  animation: rise-in 0.7s ease;
+}
+
+.gradcam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.gradcam-card {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gradcam-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 10px;
+  background: #050d1a;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradcam-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+
+.report-panel {
+  animation: rise-in 0.8s ease;
+}
+
+.report-content {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  line-height: 1.7;
+  color: #e0ecf8;
+}
+
+.report-content h1,
+.report-content h2,
+.report-content h3,
+.report-content h4,
+.report-content h5 {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+.report-content h1 { font-size: 1.5rem; }
+.report-content h2 { font-size: 1.3rem; }
+.report-content h3 { font-size: 1.15rem; }
+.report-content h4 { font-size: 1.05rem; }
+
+.report-content strong {
+  color: var(--text);
+}
+
+.report-content a {
+  color: var(--sky);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+  transition: border-color 0.2s;
+}
+
+.report-content a:hover {
+  border-color: var(--sky);
+}
+
+.report-content ul,
+.report-content ol {
+  padding-left: 1.4em;
+  margin: 0.6em 0;
+}
+
+.report-content li {
+  margin-bottom: 0.3em;
+}
+
+.report-content code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+
+.agent-panel {
+  animation: rise-in 0.85s ease;
+}
+
+.agent-details {
+  padding-top: 12px;
+}
+
+.agent-reasoning-block,
+.agent-tools-block {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+
+.mono {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #b8d4f0;
+}
+
+
+.mcp-panel {
+  animation: rise-in 0.9s ease;
+}
+
+.mcp-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.mcp-result-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.pubmed-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pubmed-article {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pubmed-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pubmed-title a {
+  color: var(--sky);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  transition: border-color 0.2s;
+}
+
+.pubmed-title a:hover {
+  border-color: var(--sky);
+}
+
+.pubmed-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+
+.fda-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.fda-drug-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fda-drug-name {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.fda-generic {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.fda-field {
+  margin: 4px 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #c8d8ec;
+}
+
+.fda-field strong {
+  color: var(--text);
+}
+

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -27,7 +27,8 @@
           <div class="hero-highlights">
             <div class="highlight-chip">Binary fracture inference</div>
             <div class="highlight-chip">Threshold-aware triage</div>
-            <div class="highlight-chip">Built-in audit trail</div>
+            <div class="highlight-chip">MCP Tool Integration</div>
+            <div class="highlight-chip">Gemini Vision Agent</div>
           </div>
         </div>
 
@@ -37,13 +38,14 @@
             <div class="hero-badge" id="api-status-badge">API not checked</div>
           </div>
           <div class="status-card">
-            <p class="label">Current Mode</p>
-            <p class="hero-meta">Clinical demo UI</p>
+            <p class="label">MCP Server</p>
+            <div class="hero-badge" id="mcp-status-badge">Not checked</div>
           </div>
         </div>
       </header>
 
       <section class="workspace-grid">
+        <!-- Upload Panel -->
         <section class="panel upload-panel">
           <div class="panel-header">
             <div>
@@ -85,6 +87,7 @@
           <div id="status-banner" class="status-banner hidden"></div>
         </section>
 
+        <!-- Prediction Summary -->
         <article class="panel summary-panel">
           <div class="panel-header">
             <div>
@@ -136,6 +139,112 @@
         </article>
       </section>
 
+      <!-- Grad-CAM Panel -->
+      <section class="panel gradcam-panel hidden" id="gradcam-section">
+        <div class="panel-header">
+          <div>
+            <h2>Grad-CAM Visualization</h2>
+            <p class="muted">Model attention heatmap overlaid on the X-ray. Warmer colors indicate higher model focus.</p>
+          </div>
+        </div>
+        <div class="gradcam-grid">
+          <div class="gradcam-card">
+            <p class="label">Original X-ray</p>
+            <div class="gradcam-frame">
+              <img id="gradcam-original" alt="Original X-ray" />
+            </div>
+          </div>
+          <div class="gradcam-card">
+            <p class="label">Grad-CAM Overlay</p>
+            <div class="gradcam-frame">
+              <img id="gradcam-overlay" alt="Grad-CAM heatmap overlay" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clinical Report Panel -->
+      <section class="panel report-panel hidden" id="report-section">
+        <div class="panel-header">
+          <div>
+            <h2>Clinical Report</h2>
+            <p class="muted">AI-generated clinical triage report synthesized from model predictions and MCP tool results.</p>
+          </div>
+        </div>
+        <div class="report-content" id="clinical-report-content">
+        </div>
+      </section>
+
+      <!-- Agent Details Panel -->
+      <section class="panel agent-panel hidden" id="agent-section">
+        <div class="panel-header">
+          <div>
+            <h2>Agent Details</h2>
+            <p class="muted">Transparency into the Gemini agent's reasoning and tool usage.</p>
+          </div>
+          <button id="toggle-agent-details" type="button" class="secondary-btn">Show Details</button>
+        </div>
+        <div id="agent-details-content" class="agent-details hidden">
+          <div class="agent-reasoning-block">
+            <p class="label">Agent Reasoning</p>
+            <p id="agent-reasoning" class="body-text mono">—</p>
+          </div>
+
+          <div class="agent-tools-block">
+            <p class="label">Tool Calls Planned</p>
+            <div class="table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Tool</th>
+                    <th>Arguments</th>
+                  </tr>
+                </thead>
+                <tbody id="tool-calls-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MCP Results Panel -->
+      <section class="panel mcp-panel hidden" id="mcp-section">
+        <div class="panel-header">
+          <div>
+            <h2>MCP Tool Results</h2>
+            <p class="muted">Raw outputs from medical reference tools queried via the MCP protocol.</p>
+          </div>
+        </div>
+
+        <div class="mcp-results-grid">
+          <!-- ICD-10 -->
+          <div class="mcp-result-card" id="icd10-card" style="display:none">
+            <p class="label">ICD-10 Diagnosis Codes</p>
+            <div class="table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr><th>Code</th><th>Description</th></tr>
+                </thead>
+                <tbody id="icd10-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PubMed -->
+          <div class="mcp-result-card" id="pubmed-card" style="display:none">
+            <p class="label">PubMed Articles</p>
+            <div id="pubmed-list" class="pubmed-list"></div>
+          </div>
+
+          <!-- FDA Drugs -->
+          <div class="mcp-result-card" id="fda-card" style="display:none">
+            <p class="label">FDA Drug References</p>
+            <div id="fda-list" class="fda-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit Log -->
       <section class="panel">
         <div class="panel-header audit-header">
           <div>
@@ -158,6 +267,7 @@
                   <th>File</th>
                   <th>Prediction</th>
                   <th>Probability</th>
+                  <th>Body Part</th>
                   <th>Triage</th>
                 </tr>
               </thead>

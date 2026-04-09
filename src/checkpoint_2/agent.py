@@ -1,5 +1,6 @@
 """Level 3 — LLM-powered Triage Agent using Gemini + MCP tools."""
 
+import base64
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ if _ENV_FILE.exists():
                 os.environ[key] = value
 
 from google import genai
+from google.genai import types
 
 
 PLANNING_PROMPT = """\
@@ -27,8 +29,12 @@ Available tools:
 X-ray analysis context:
 - Fracture probability: {fracture_prob:.1%}
 - Predicted class: {predicted_class}
-- Body region: {body_region}
 - Decision threshold: {threshold}
+
+You are also provided with the X-ray image. Examine it carefully to determine:
+- The body region/part shown (e.g. wrist, hand, femur, hip, shoulder, ankle, elbow, spine, pelvis, etc.)
+- Any visible abnormalities consistent with the model's prediction
+- Use this information to formulate precise, targeted tool queries
 
 Instructions:
 1. Decide which tools are relevant for this case. You should almost always use
@@ -40,6 +46,7 @@ Instructions:
 Respond in this exact JSON format (no markdown, no extra text):
 {{
   "reasoning": "Brief explanation of your tool selection strategy",
+  "body_part": "The specific body part/region shown in the X-ray",
   "tool_calls": [
     {{"tool": "tool_name", "arguments": {{"param": "value"}}}},
     ...
@@ -57,11 +64,16 @@ Synthesize the following information into a clear, structured clinical report.
 - Body region: {body_region}
 - Triage priority: {triage_level}
 
+You are also provided with the original X-ray image and a Grad-CAM heatmap overlay.
+The Grad-CAM heatmap highlights the regions of the image that the deep learning model
+focused on when making its prediction. Brighter/warmer colors indicate higher attention.
+
 ## MCP TOOL RESULTS
 {tool_results_text}
 
 Write a clinical triage report with these sections:
-1. **Clinical Summary** (2-3 sentences: what was found, confidence level, urgency)
+1. **Clinical Summary** (2-3 sentences: what was found, confidence level, urgency.
+   Reference what you observe in the X-ray image and where the Grad-CAM highlights focus.)
 2. **Diagnosis Codes** (list the most relevant ICD-10 codes from the results)
 3. **Evidence-Based Guidance** (cite specific PubMed articles from the results)
 4. **Pain Management** (if applicable, reference FDA drug info from the results)
@@ -73,6 +85,7 @@ Rules:
 - If a tool returned no results, note that and skip that section.
 - Include PubMed URLs when citing articles.
 - Do NOT make up information not present in the tool results.
+- Reference what you see in the X-ray and Grad-CAM overlay when relevant.
 
 Respond with ONLY the report text (markdown formatted), no JSON wrapping.
 """
@@ -85,6 +98,14 @@ def _triage_priority(fracture_prob, threshold):
         return {"level": "MODERATE", "color": "#f59e0b", "description": "Possible fracture — prioritise for review"}
     else:
         return {"level": "ROUTINE", "color": "#22c55e", "description": "Low fracture probability — routine follow-up"}
+
+
+def _build_image_part(image_b64: str) -> types.Part:
+    """Convert a base64-encoded PNG string to a Gemini inline image Part."""
+    if "," in image_b64:
+        image_b64 = image_b64.split(",", 1)[1]
+    image_bytes = base64.b64decode(image_b64)
+    return types.Part.from_bytes(data=image_bytes, mime_type="image/png")
 
 
 class TriageAgent:
@@ -101,23 +122,27 @@ class TriageAgent:
         self.client = genai.Client(api_key=api_key)
         self.model_name = model_name
 
-    def _plan_tool_calls(self, context):
+    def _plan_tool_calls(self, context, image_b64=None):
         """Ask the LLM which tools to call and with what queries."""
         tools_info = self.mcp.available_tools()
         tools_desc = "\n".join(
             f"- {t['name']}: {t['description']}" for t in tools_info
         )
 
-        prompt = PLANNING_PROMPT.format(
+        prompt_text = PLANNING_PROMPT.format(
             tools_description=tools_desc,
             fracture_prob=context["fracture_probability"],
             predicted_class=context["predicted_class"],
-            body_region=context.get("body_region", "unspecified"),
             threshold=context.get("threshold", 0.5),
         )
 
+        contents = []
+        if image_b64:
+            contents.append(_build_image_part(image_b64))
+        contents.append(prompt_text)
+
         response = self.client.models.generate_content(
-            model=self.model_name, contents=prompt,
+            model=self.model_name, contents=contents,
         )
         text = response.text.strip()
 
@@ -145,7 +170,7 @@ class TriageAgent:
         if is_fracture:
             calls.append({"tool": "search_fda_drugs", "arguments": {"query": "ibuprofen", "limit": 2}})
 
-        return {"reasoning": "Fallback plan — LLM response unparseable", "tool_calls": calls}
+        return {"reasoning": "Fallback plan — LLM response unparseable", "body_part": region, "tool_calls": calls}
 
     def _execute_plan(self, plan):
         """Execute each tool call in the plan via the MCP client."""
@@ -160,7 +185,7 @@ class TriageAgent:
                 results[tool_name] = {"error": str(exc)}
         return results
 
-    def _synthesize_report(self, context, tool_results):
+    def _synthesize_report(self, context, tool_results, image_b64=None, gradcam_b64=None):
         """Ask the LLM to write a clinical report from the tool results."""
         triage = _triage_priority(
             context["fracture_probability"],
@@ -173,7 +198,7 @@ class TriageAgent:
             results_text += json.dumps(data, indent=2)[:2000]
             results_text += "\n"
 
-        prompt = SYNTHESIS_PROMPT.format(
+        prompt_text = SYNTHESIS_PROMPT.format(
             fracture_prob=context["fracture_probability"],
             predicted_class=context["predicted_class"],
             body_region=context.get("body_region", "unspecified"),
@@ -181,27 +206,47 @@ class TriageAgent:
             tool_results_text=results_text,
         )
 
+        contents = []
+        if image_b64:
+            contents.append(_build_image_part(image_b64))
+        if gradcam_b64:
+            contents.append(_build_image_part(gradcam_b64))
+        contents.append(prompt_text)
+
         response = self.client.models.generate_content(
-            model=self.model_name, contents=prompt,
+            model=self.model_name, contents=contents,
         )
         return response.text.strip()
 
-    def analyze(self, context):
+    def analyze(self, context, image_b64=None, gradcam_b64=None):
         """Full agent loop: plan → execute → synthesize.
 
         Parameters
         ----------
         context : dict with fracture_probability, predicted_class,
                   and optionally body_region, threshold.
+        image_b64 : str | None
+            Base64-encoded PNG of the original X-ray image.
+        gradcam_b64 : str | None
+            Base64-encoded PNG of the Grad-CAM overlay image.
 
         Returns
         -------
-        dict with agent_reasoning, tool_calls, tool_results,
+        dict with agent_reasoning, body_part, tool_calls, tool_results,
         clinical_report, and triage.
         """
-        plan = self._plan_tool_calls(context)
+        plan = self._plan_tool_calls(context, image_b64=image_b64)
+
+        body_part = plan.get("body_part", context.get("body_region", "unspecified"))
+
+        context = {**context, "body_region": body_part}
+
         tool_results = self._execute_plan(plan)
-        clinical_report = self._synthesize_report(context, tool_results)
+        clinical_report = self._synthesize_report(
+            context, tool_results,
+            image_b64=image_b64,
+            gradcam_b64=gradcam_b64,
+        )
 
         triage = _triage_priority(
             context["fracture_probability"],
@@ -210,6 +255,7 @@ class TriageAgent:
 
         return {
             "agent_reasoning": plan.get("reasoning", ""),
+            "body_part": body_part,
             "tool_calls": plan.get("tool_calls", []),
             "tool_results": tool_results,
             "clinical_report": clinical_report,
