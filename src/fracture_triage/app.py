@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 
 from .services import (
     analyze_file,
@@ -13,6 +13,10 @@ def create_app() -> Flask:
 
     device = get_device()
     model, mean, std = load_model(device)
+
+    @app.route("/", methods=["GET"])
+    def index():
+        return render_template("index.html")
 
     @app.route("/api/health", methods=["GET"])
     def health():

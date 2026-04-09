@@ -11,6 +11,8 @@ def generate_triage_report(
     body_part: str = "unknown",
     gradcam_image_url: str | None = None,
     mcp_results: dict | None = None,
+    triage_meta: dict | None = None,
+    agent: dict | None = None,
     notes: list[str] | None = None,
 ) -> dict:
     return {
@@ -24,5 +26,7 @@ def generate_triage_report(
         "body_part": body_part,
         "gradcam_image_url": gradcam_image_url,
         "mcp_results": mcp_results or {},
+        "triage_meta": triage_meta or {},
+        "agent": agent or {},
         "notes": notes or [],
     }

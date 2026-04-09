@@ -1,151 +1,173 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agentic Bone Fracture Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main class="page">
-    <header class="hero">
-      <div>
-        <p class="eyebrow">CMPT 419 · Checkpoint 2</p>
-        <h1>Agentic Bone Fracture Triage</h1>
-        <p class="subtext">
-          Upload an X-ray to run fracture inference, threshold-based triage,
-          and view the audit trail.
-        </p>
-      </div>
-      <div class="hero-badge" id="api-status-badge">API not checked</div>
-    </header>
+  <div class="page-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Upload X-ray</h2>
-          <p class="muted">Accepted: image files from your local machine.</p>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CMPT 419</p>
+          <h1>Agentic Bone Fracture Triage</h1>
+          <p class="subtext">
+            A clinical-style workspace for fracture screening, threshold-based triage,
+            and audit visibility from one upload flow.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="highlight-chip">Binary fracture inference</div>
+            <div class="highlight-chip">Threshold-aware triage</div>
+            <div class="highlight-chip">Built-in audit trail</div>
+          </div>
         </div>
-      </div>
 
-      <form id="upload-form" class="upload-form">
-        <label for="image-input" class="file-label">Choose image</label>
-        <input type="file" id="image-input" name="image" accept="image/*" required />
-        <span id="file-name" class="file-name">No file selected</span>
-        <button type="submit" class="primary-btn">Analyze</button>
-      </form>
+        <div class="hero-status">
+          <div class="status-card">
+            <p class="label">Backend Status</p>
+            <div class="hero-badge" id="api-status-badge">API not checked</div>
+          </div>
+          <div class="status-card">
+            <p class="label">Current Mode</p>
+            <p class="hero-meta">Clinical demo UI</p>
+          </div>
+        </div>
+      </header>
 
-      <div id="status-banner" class="status-banner hidden"></div>
-    </section>
+      <section class="workspace-grid">
+        <section class="panel upload-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Upload X-ray</h2>
+              <p class="muted">Choose a local image file to send to the Flask backend.</p>
+            </div>
+          </div>
 
-    <section class="results-grid">
-      <article class="panel">
-        <div class="panel-header">
+          <div class="upload-layout">
+            <form id="upload-form" class="upload-form" novalidate>
+              <input type="file" id="image-input" name="image" accept="image/*" />
+
+              <label for="image-input" class="file-dropzone" id="file-dropzone">
+                <span class="dropzone-kicker">Image Input</span>
+                <span class="dropzone-title">Drag an X-ray here or browse from your device</span>
+                <span class="dropzone-subtitle">PNG, JPG, JPEG, and BMP are all acceptable.</span>
+              </label>
+
+              <div class="upload-actions">
+                <div class="file-pill" id="file-name">No file selected</div>
+                <button type="submit" class="primary-btn">Analyze Image</button>
+              </div>
+            </form>
+
+            <aside class="preview-card">
+              <div class="preview-header">
+                <p class="label">Preview</p>
+                <p class="preview-caption">The selected image appears here before upload.</p>
+              </div>
+              <div class="preview-frame">
+                <img id="image-preview" class="hidden" alt="Selected X-ray preview" />
+                <div id="preview-empty" class="preview-empty">
+                  No image selected yet.
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div id="status-banner" class="status-banner hidden"></div>
+        </section>
+
+        <article class="panel summary-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Prediction Summary</h2>
+              <p class="muted">Main model output, triage decision, and recommendation.</p>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            No analysis yet. Upload an image to populate the report.
+          </div>
+
+          <div id="results-content" class="hidden">
+            <div class="summary-top">
+              <div class="triage-card focus-card">
+                <p class="label">Triage Level</p>
+                <div id="triage-pill" class="triage-pill neutral">Not available</div>
+              </div>
+              <div class="triage-card">
+                <p class="label">Predicted Class</p>
+                <div id="predicted-class" class="big-value">—</div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <p class="label">Fracture Probability</p>
+                <p id="fracture-probability" class="metric-value">—</p>
+              </div>
+              <div class="metric-card">
+                <p class="label">Threshold Used</p>
+                <p id="threshold-used" class="metric-value">—</p>
+              </div>
+              <div class="metric-card">
+                <p class="label">Body Part</p>
+                <p id="body-part" class="metric-value">—</p>
+              </div>
+              <div class="metric-card">
+                <p class="label">Request ID</p>
+                <p id="request-id" class="metric-value small-text">—</p>
+              </div>
+            </div>
+
+            <div class="text-block">
+              <p class="label">Recommendation</p>
+              <p id="recommendation" class="body-text">—</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header audit-header">
           <div>
-            <h2>Prediction Summary</h2>
-            <p class="muted">Main model output and triage decision.</p>
+            <h2>Audit Log</h2>
+            <p class="muted">Recent analysis requests recorded by the backend.</p>
           </div>
+          <button id="load-audit-btn" type="button" class="secondary-btn">Refresh Audit Log</button>
         </div>
 
-        <div id="empty-state" class="empty-state">
-          No analysis yet. Upload an image to view results.
+        <div id="audit-empty-state" class="empty-state">
+          No audit entries loaded.
         </div>
 
-        <div id="results-content" class="hidden">
-          <div class="summary-top">
-            <div class="triage-card">
-              <p class="label">Triage Level</p>
-              <div id="triage-pill" class="triage-pill neutral">Not available</div>
-            </div>
-            <div class="triage-card">
-              <p class="label">Predicted Class</p>
-              <div id="predicted-class" class="big-value">—</div>
-            </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <p class="label">Fracture Probability</p>
-              <p id="fracture-probability" class="metric-value">—</p>
-            </div>
-            <div class="metric-card">
-              <p class="label">Threshold Used</p>
-              <p id="threshold-used" class="metric-value">—</p>
-            </div>
-            <div class="metric-card">
-              <p class="label">Body Part</p>
-              <p id="body-part" class="metric-value">—</p>
-            </div>
-            <div class="metric-card">
-              <p class="label">Request ID</p>
-              <p id="request-id" class="metric-value small-text">—</p>
-            </div>
-          </div>
-
-          <div class="text-block">
-            <p class="label">Recommendation</p>
-            <p id="recommendation" class="body-text">—</p>
-          </div>
-
-          <div class="text-block">
-            <p class="label">Notes</p>
-            <ul id="notes-list" class="notes-list"></ul>
+        <div id="audit-table-wrap" class="hidden">
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>File</th>
+                  <th>Prediction</th>
+                  <th>Probability</th>
+                  <th>Triage</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
           </div>
         </div>
-      </article>
-
-      <article class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Model + MCP Panel</h2>
-            <p class="muted">Current integration status for explainability and external tools.</p>
-          </div>
-        </div>
-
-        <div class="info-stack">
-          <div class="info-card">
-            <p class="label">Grad-CAM</p>
-            <p id="gradcam-status" class="body-text">Not integrated yet.</p>
-          </div>
-          <div class="info-card">
-            <p class="label">MCP Results</p>
-            <pre id="mcp-results">No MCP data returned.</pre>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel">
-      <div class="panel-header audit-header">
-        <div>
-          <h2>Audit Log</h2>
-          <p class="muted">Recent analysis requests recorded by the backend.</p>
-        </div>
-        <button id="load-audit-btn" type="button" class="secondary-btn">Refresh Audit Log</button>
-      </div>
-
-      <div id="audit-empty-state" class="empty-state">
-        No audit entries loaded.
-      </div>
-
-      <div id="audit-table-wrap" class="hidden">
-        <div class="table-wrap">
-          <table class="audit-table">
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>File</th>
-                <th>Prediction</th>
-                <th>Probability</th>
-                <th>Triage</th>
-              </tr>
-            </thead>
-            <tbody id="audit-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
