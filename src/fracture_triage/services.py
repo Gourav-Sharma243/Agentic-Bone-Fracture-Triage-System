@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+import requests
 import torch
 from PIL import Image, UnidentifiedImageError
 from torchvision import transforms
@@ -50,6 +51,26 @@ def get_mcp_client() -> SSEMCPClient:
         _MCP_CLIENT = SSEMCPClient(server_url="http://127.0.0.1:8001/sse")
         _MCP_CLIENT.connect()
     return _MCP_CLIENT
+
+
+def check_mcp_server() -> dict:
+    """Probe the MCP SSE endpoint so the frontend can report real status."""
+    try:
+        response = requests.get(
+            "http://127.0.0.1:8001/sse",
+            timeout=1.5,
+            stream=True,
+        )
+        response.close()
+        return {
+            "status": "ok",
+            "detail": f"MCP server reachable on :8001 (HTTP {response.status_code})",
+        }
+    except requests.RequestException as exc:
+        return {
+            "status": "error",
+            "detail": str(exc),
+        }
 
 
 def load_threshold_info() -> dict:

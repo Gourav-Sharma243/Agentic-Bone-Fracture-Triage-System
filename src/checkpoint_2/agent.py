@@ -111,7 +111,7 @@ def _build_image_part(image_b64: str) -> types.Part:
 class TriageAgent:
     """Gemini-powered agent that plans MCP tool calls and synthesizes reports."""
 
-    def __init__(self, mcp_client, api_key=None, model_name="gemini-2.5-flash"):
+    def __init__(self, mcp_client, api_key=None, model_name="gemini-3-flash-preview"):
         self.mcp = mcp_client
 
         api_key = api_key or os.environ.get("GEMINI_API_KEY")

@@ -237,5 +237,264 @@
       "pubmed",
       "fda_drugs"
     ]
+  },
+  {
+    "request_id": "4f100fdc-9c74-465d-bede-c9c8959abc73",
+    "timestamp_utc": "2026-04-10T20:59:02.988379+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "001.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 4e-06,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "0672545a-64b6-4677-90bf-705ed8690776",
+    "timestamp_utc": "2026-04-10T21:00:07.002703+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "001.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 4e-06,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "c86e8748-9f2c-4741-a77b-ec2b8fa2b466",
+    "timestamp_utc": "2026-04-10T21:00:23.324622+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "d2fdd9ef-5429-4c0f-9de4-a491ae2eb84c",
+    "timestamp_utc": "2026-04-10T21:01:36.095695+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "18876b8a-dfe9-4df9-ad65-7c31d550b4c3",
+    "timestamp_utc": "2026-04-10T21:11:01.435556+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "68f6c5da-c812-42cb-b6f6-6883f31e04d5",
+    "timestamp_utc": "2026-04-10T21:13:40.681598+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "timestamp": "2026-04-10T21:15:08.241624+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal radius pediatric",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 430.4
+  },
+  {
+    "timestamp": "2026-04-10T21:15:09.166030+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius fractures guidelines",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 909.0
+  },
+  {
+    "timestamp": "2026-04-10T21:15:09.391434+00:00",
+    "tool": "FDA-Drug",
+    "query": "pediatric analgesics for acute fracture pain",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22pediatric+analgesics+for+acute+fracture+pain%22%2Bopenfda.brand_name%3A%22pediatric+analgesics",
+    "elapsed_ms": 218.1
+  },
+  {
+    "request_id": "8ab5959d-ead7-44fd-9b78-9e4d438b6a31",
+    "timestamp_utc": "2026-04-10T21:15:32.864374+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "Wrist (distal radius)",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T21:26:47.080086+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal radius and ulna",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 396.0
+  },
+  {
+    "timestamp": "2026-04-10T21:26:47.998471+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius and ulna fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 901.3
+  },
+  {
+    "timestamp": "2026-04-10T21:26:48.235656+00:00",
+    "tool": "FDA-Drug",
+    "query": "pediatric pain management fracture",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22pediatric+pain+management+fracture%22%2Bopenfda.brand_name%3A%22pediatric+pain+management+frac",
+    "elapsed_ms": 228.1
+  },
+  {
+    "request_id": "d65283c1-7531-42b3-ae56-81ad131c15da",
+    "timestamp_utc": "2026-04-10T21:26:56.630272+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "wrist and distal forearm",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T21:28:59.751907+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal end of radius",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 275.7
+  },
+  {
+    "timestamp": "2026-04-10T21:29:00.723560+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 956.2
+  },
+  {
+    "timestamp": "2026-04-10T21:29:01.029173+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen pediatric pain relief fracture",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22ibuprofen+pediatric+pain+relief+fracture%22%2Bopenfda.brand_name%3A%22ibuprofen+pediatric+pain",
+    "elapsed_ms": 297.3
+  },
+  {
+    "request_id": "a40c8d52-cbdd-4c26-8030-84a53a7c0124",
+    "timestamp_utc": "2026-04-10T21:29:08.989537+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "wrist",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T21:29:37.510115+00:00",
+    "tool": "PubMed",
+    "query": "pediatric distal radius and ulna fracture management guidelines",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 803.2
+  },
+  {
+    "timestamp": "2026-04-10T21:29:37.727986+00:00",
+    "tool": "FDA-Drug",
+    "query": "pediatric analgesics for acute fracture pain management",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22pediatric+analgesics+for+acute+fracture+pain+management%22%2Bopenfda.brand_name%3A%22pediatric",
+    "elapsed_ms": 206.8
+  },
+  {
+    "request_id": "35173534-0dd3-4994-8194-1788cccfc423",
+    "timestamp_utc": "2026-04-10T21:29:37.733058+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "timestamp": "2026-04-10T21:33:55.465338+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 804.9
+  },
+  {
+    "timestamp": "2026-04-10T21:33:55.888983+00:00",
+    "tool": "FDA-Drug",
+    "query": "pediatric pain relief for fractures",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22pediatric+pain+relief+for+fractures%22%2Bopenfda.brand_name%3A%22pediatric+pain+relief+for+fra",
+    "elapsed_ms": 412.5
+  },
+  {
+    "request_id": "3853a241-87e7-44f9-9076-78d6b7ceafeb",
+    "timestamp_utc": "2026-04-10T21:33:55.897612+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
   }
 ]
