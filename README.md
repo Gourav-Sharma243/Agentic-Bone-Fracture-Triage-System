@@ -9,7 +9,7 @@ It combines dataset preprocessing, CNN and ResNet-18 training pipelines, thresho
 
 ## Video/demo/GIF
 
-Record a short video (1:40 - 2 minutes maximum) or gif or a simple screen recording or even using PowerPoint with audio or with text, showcasing your work.
+Google Drive Link: https://drive.google.com/file/d/1hG1ZcyUZAT2wYJiQYJW3lWpj71A7kJn-/view?usp=sharing
 
 ## Table of Contents
 
