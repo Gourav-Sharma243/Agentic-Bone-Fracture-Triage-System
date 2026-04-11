@@ -37,10 +37,11 @@ Record a short video (1:40 - 2 minutes maximum) or gif or a simple screen record
 A minimal example to showcase your work
 
 ```python
-from amazing import amazingexample
-imgs = amazingexample.demo()
-for img in imgs:
-    view(img)
+from fracture_data import get_dataloaders
+from fracture_modeling import FractureResNet18
+
+train_loader, val_loader, test_loader, class_to_idx, mean, std = get_dataloaders()
+model = FractureResNet18(num_classes=len(class_to_idx))
 ```
 
 ### What to find where

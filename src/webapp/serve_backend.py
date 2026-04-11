@@ -7,12 +7,11 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-# The create_app function is expected to be in the __init__.py of the package
-from fracture_triage import create_app
+from webapp import create_app
 
 
 def main():
-    """Initialize and run the Checkpoint 2 backend server."""
+    """Initialize and run the frontend application server."""
     host = os.getenv("FRACTURE_TRIAGE_HOST", "0.0.0.0")
     port = int(os.getenv("FRACTURE_TRIAGE_PORT", "5000"))
     debug = os.getenv("FRACTURE_TRIAGE_DEBUG", "true").lower() == "true"
@@ -33,9 +32,8 @@ def main():
         raise
 
     print("\n" + "=" * 70)
-    print("  Bone Fracture Triage System - Backend Server (Checkpoint 2, Task 4)")
+    print("  Bone Fracture Triage System - Backend Server")
     print("=" * 70)
-    print("Checkpoint 2 - Task 4")
     print("Backend server starting...")
     print(f"Health endpoint:  http://127.0.0.1:{port}/api/health")
     print(f"Analyze endpoint: POST http://127.0.0.1:{port}/api/analyze")

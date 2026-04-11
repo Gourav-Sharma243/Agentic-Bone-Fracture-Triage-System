@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,7 +14,12 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from amazing import FractureResNet18, get_dataloaders
+SRC_DIR = Path(__file__).resolve().parents[1]
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from fracture_data import get_dataloaders
+from fracture_modeling import FractureResNet18
 
 BATCH_SIZE = 32
 IMAGE_SIZE = (224, 224)
@@ -41,7 +47,7 @@ def load_resnet_checkpoint(device, num_classes):
     if not RESNET_CKPT.exists():
         raise FileNotFoundError(
             f"Missing ResNet-18 checkpoint: {RESNET_CKPT}\n"
-            "Run checkpoint_1/task4.py first to train the model."
+            "Run src/fracture_modeling/train_resnet_classifier.py first to train the model."
         )
     model = FractureResNet18(num_classes=num_classes, freeze_backbone=False).to(device)
     ckpt = torch.load(RESNET_CKPT, map_location=device, weights_only=False)
@@ -223,6 +229,7 @@ def evaluate_at_threshold(y_true, y_prob, threshold, class_names, cm_save_path=N
 
 def main():
     device = _get_device()
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     print(f"Device: {device}")
     print("Loading data pipeline …")
     _, val_loader, test_loader, class_to_idx, mean, std = get_dataloaders(
@@ -274,8 +281,6 @@ def main():
     print(f"\n  Test set : optimal threshold ({info['optimal_threshold']:.4f})")
     evaluate_at_threshold(y_true_test, y_prob_test, info["optimal_threshold"], class_names,
                           cm_save_path=CM_TEST_OPTIMAL)
-
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     threshold_data = {
         "optimal_threshold": info["optimal_threshold"],

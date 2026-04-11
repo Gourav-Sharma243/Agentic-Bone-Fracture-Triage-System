@@ -9,7 +9,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-_SERVER_SCRIPT = str(Path(__file__).resolve().parent / "mcp_server.py")
+_SERVER_SCRIPT = str(Path(__file__).resolve().parent / "medical_mcp_server.py")
 _PYTHON_EXE = sys.executable
 
 
@@ -213,4 +213,3 @@ class SSEMCPClient:
 
     def __exit__(self, *exc):
         self.disconnect()
-

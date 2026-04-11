@@ -1,8 +1,9 @@
-"""Task 3 — Train a from-scratch CNN baseline on the Bone Fracture dataset."""
+"""Train the scratch CNN baseline on the bone-fracture dataset."""
 
 import os
-import time
 from pathlib import Path
+import sys
+import time
 
 import matplotlib
 matplotlib.use("Agg")
@@ -12,7 +13,12 @@ import torch
 import torch.nn as nn
 from sklearn.metrics import classification_report, confusion_matrix
 
-from amazing import FractureCNN, get_dataloaders
+SRC_DIR = Path(__file__).resolve().parents[1]
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from fracture_data import get_dataloaders
+from fracture_modeling import FractureCNN
 
 EPOCHS = 8
 BATCH_SIZE = 32

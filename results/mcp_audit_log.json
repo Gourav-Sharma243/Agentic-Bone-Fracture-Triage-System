@@ -496,5 +496,232 @@
     "triage_level": "fracture",
     "body_part": "unknown",
     "mcp_tools_called": []
+  },
+  {
+    "timestamp": "2026-04-11T00:01:20.938492+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal radius and ulna, pediatric",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 392.2
+  },
+  {
+    "timestamp": "2026-04-11T00:01:21.823975+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius and ulna fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 869.5
+  },
+  {
+    "timestamp": "2026-04-11T00:01:22.140578+00:00",
+    "tool": "FDA-Drug",
+    "query": "pediatric analgesics for acute fracture pain",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22pediatric+analgesics+for+acute+fracture+pain%22%2Bopenfda.brand_name%3A%22pediatric+analgesics",
+    "elapsed_ms": 308.2
+  },
+  {
+    "request_id": "1f7cd547-e69b-48ba-856d-f8baa37a07be",
+    "timestamp_utc": "2026-04-11T00:01:30.673141+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "pediatric wrist (distal radius and ulna)",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T00:02:56.967393+00:00",
+    "tool": "ICD-10",
+    "query": "distal radius fracture",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 333.6
+  },
+  {
+    "timestamp": "2026-04-11T00:02:57.250378+00:00",
+    "tool": "ICD-10",
+    "query": "Colles fracture",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 268.8
+  },
+  {
+    "timestamp": "2026-04-11T00:02:58.148840+00:00",
+    "tool": "PubMed",
+    "query": "management and outcomes of Colles fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 888.3
+  },
+  {
+    "timestamp": "2026-04-11T00:02:58.455284+00:00",
+    "tool": "FDA-Drug",
+    "query": "analgesics for acute bone fracture pain",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22analgesics+for+acute+bone+fracture+pain%22%2Bopenfda.brand_name%3A%22analgesics+for+acute+bone",
+    "elapsed_ms": 299.4
+  },
+  {
+    "request_id": "c3af8bcb-b266-44a7-8b26-b9ef8de331b3",
+    "timestamp_utc": "2026-04-11T00:03:07.431885+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "86-rotated1-rotated2-rotated2.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "wrist",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T00:04:01.654156+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal radius and ulna",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 262.0
+  },
+  {
+    "timestamp": "2026-04-11T00:04:02.556731+00:00",
+    "tool": "PubMed",
+    "query": "management and surgical indications for distal radius fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 884.5
+  },
+  {
+    "timestamp": "2026-04-11T00:04:02.730101+00:00",
+    "tool": "FDA-Drug",
+    "query": "analgesics for acute fracture pain management",
+    "status": "error",
+    "response_summary": "404 Client Error: Not Found for url: https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22analgesics+for+acute+fracture+pain+management%22%2Bopenfda.brand_name%3A%22analgesics+for+acut",
+    "elapsed_ms": 165.0
+  },
+  {
+    "request_id": "033ba7dd-1b63-4786-92aa-fbfb8ad265ad",
+    "timestamp_utc": "2026-04-11T00:04:14.078590+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "86-rotated1-rotated2-rotated2.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "Wrist / Distal forearm",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T00:04:39.518158+00:00",
+    "tool": "ICD-10",
+    "query": "knee fracture",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 268.3
+  },
+  {
+    "timestamp": "2026-04-11T00:04:40.374967+00:00",
+    "tool": "PubMed",
+    "query": "radiographic diagnosis knee fracture sensitivity",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 835.1
+  },
+  {
+    "request_id": "b5ae36bf-5176-4358-b3cf-a8e483a06f97",
+    "timestamp_utc": "2026-04-11T00:04:50.202172+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "65611.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 0.215077,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "knee",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "search_pubmed"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T00:05:25.260557+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of distal femur",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 331.4
+  },
+  {
+    "timestamp": "2026-04-11T00:05:25.532336+00:00",
+    "tool": "ICD-10",
+    "query": "fracture of proximal tibia",
+    "status": "success",
+    "response_summary": "Returned 0 result(s)",
+    "elapsed_ms": 257.2
+  },
+  {
+    "timestamp": "2026-04-11T00:05:26.358483+00:00",
+    "tool": "PubMed",
+    "query": "sensitivity of knee radiographs for subtle fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 817.2
+  },
+  {
+    "timestamp": "2026-04-11T00:05:27.134000+00:00",
+    "tool": "PubMed",
+    "query": "missed tibial plateau fracture on initial X-ray",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 769.2
+  },
+  {
+    "request_id": "0a337974-198d-4957-b5f0-360d6577a865",
+    "timestamp_utc": "2026-04-11T00:05:28.542555+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "95-rotated3-rotated2-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.999999,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "d4baeef9-d4c3-4970-8a82-b20ddd51ef5c",
+    "timestamp_utc": "2026-04-11T00:05:36.269680+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "65611.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 0.215077,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "knee",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_pubmed"
+    ]
   }
 ]

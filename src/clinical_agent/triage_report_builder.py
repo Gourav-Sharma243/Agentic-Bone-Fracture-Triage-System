@@ -11,7 +11,7 @@ import torch
 from PIL import Image
 from torchvision import transforms
 
-from checkpoint_2.agent import TriageAgent
+from clinical_agent.triage_agent import TriageAgent
 
 
 def _preprocess_image(image_path, image_size=(224, 224), mean=0.5, std=0.25):

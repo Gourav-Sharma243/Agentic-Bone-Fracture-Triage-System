@@ -5,9 +5,13 @@ import sys
 import time
 from pathlib import Path
 
+SRC_DIR = str(Path(__file__).resolve().parents[1])
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
+
 from mcp.server.fastmcp import FastMCP
 
-from checkpoint_2.mcp_tools import (
+from clinical_agent.medical_reference_tools import (
     AuditLogger,
     search_pubmed as _search_pubmed,
     lookup_icd10 as _lookup_icd10,

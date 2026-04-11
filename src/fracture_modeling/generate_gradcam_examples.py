@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 
 import matplotlib
 import numpy as np
@@ -9,7 +10,12 @@ from PIL import Image
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from amazing import FractureResNet18, GradCAM, get_dataloaders
+SRC_DIR = Path(__file__).resolve().parents[1]
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from fracture_data import get_dataloaders
+from fracture_modeling import FractureResNet18, GradCAM
 
 
 BATCH_SIZE = 1
@@ -40,7 +46,7 @@ def _load_model(device, num_classes):
     if not RESNET_CKPT.exists():
         raise FileNotFoundError(
             f"Missing checkpoint: {RESNET_CKPT}. "
-            "Run src/checkpoint_1/task4.py first to train the ResNet-18 model."
+            "Run src/fracture_modeling/train_resnet_classifier.py first to train the ResNet-18 model."
         )
 
     model = FractureResNet18(num_classes=num_classes, freeze_backbone=False).to(device)

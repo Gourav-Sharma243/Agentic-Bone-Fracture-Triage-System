@@ -42,22 +42,32 @@ Current dataset counts recorded in the report:
 
 ## Repo layout
 
-- `src/amazing/`
-  - `data.py`: dataset discovery, dataset class, mean/std computation, dataloader construction
+- `src/fracture_data/`
+  - `datasets.py`: dataset discovery, dataset class, mean/std computation, dataloader construction
   - `augmentations.py`: training and evaluation transforms
-  - `model.py`: scratch CNN baseline
+  - `download_dataset.py`: Kaggle download and dataset preview generation
+  - `inspect_dataloaders.py`: smoke test for the dataloaders
+- `src/fracture_modeling/`
+  - `cnn_model.py`: scratch CNN baseline
   - `resnet_model.py`: grayscale ResNet-18 adaptation and freeze/unfreeze helpers
-  - `__init__.py`: package exports
-- `src/checkpoint_1/`
-  - `task1.py`: download and inspect dataset from Kaggle
-  - `task2.py`: smoke-test the dataloaders
-  - `task3.py`: train/evaluate the custom CNN baseline
-  - `task4.py`: train/evaluate the ResNet-18 transfer-learning model
-  - `task5.py`: final evaluation and comparison report for checkpoint 1
-- `src/checkpoint_2/`
-  - `task2.py`: threshold tuning for the ResNet-18 model
-  - `task4.py`: empty right now
-  - `task5.py`: empty right now
+  - `gradcam.py`: Grad-CAM utility
+  - `train_cnn_baseline.py`: CNN training workflow
+  - `train_resnet_classifier.py`: ResNet-18 training workflow
+  - `evaluate_classifiers.py`: test-set comparison workflow
+  - `tune_decision_threshold.py`: validation-set threshold tuning
+  - `generate_gradcam_examples.py`: Grad-CAM artifact generation
+- `src/clinical_agent/`
+  - `triage_agent.py`: Gemini-powered triage agent
+  - `medical_mcp_client.py`: MCP client helpers
+  - `medical_mcp_server.py`: MCP server entrypoint
+  - `medical_reference_tools.py`: PubMed, ICD-10, and FDA tool implementations
+  - `triage_report_builder.py`: combined report builder
+- `src/webapp/`
+  - `app.py`: Flask app factory
+  - `services.py`: inference and orchestration layer
+  - `report_generator.py`: response formatting helpers
+  - `serve_backend.py`: backend server entrypoint
+  - `serve_demo_app.py`: frontend demo entrypoint
 - `checkpoints/`
   - `cnn_best.pt`
   - `resnet18_best.pt`
@@ -68,7 +78,7 @@ Current dataset counts recorded in the report:
 
 ### Data pipeline
 
-`src/amazing/data.py` is the most important support module.
+`src/fracture_data/datasets.py` is the most important support module.
 
 Key behaviors:
 
@@ -85,7 +95,7 @@ Transforms:
 
 ### CNN baseline
 
-`src/amazing/model.py` defines `FractureCNN`.
+`src/fracture_modeling/cnn_model.py` defines `FractureCNN`.
 
 It is a 4-block grayscale CNN with:
 
@@ -94,11 +104,11 @@ It is a 4-block grayscale CNN with:
 - Fully connected head with dropout
 - Final output dimension of 2 classes
 
-This model is the from-scratch baseline used in checkpoint 1.
+This model is the from-scratch baseline used in the training module.
 
 ### ResNet-18 model
 
-`src/amazing/resnet_model.py` defines `FractureResNet18`.
+`src/fracture_modeling/resnet_model.py` defines `FractureResNet18`.
 
 Important implementation details:
 
@@ -110,9 +120,9 @@ Important implementation details:
 
 ## Training and evaluation flow
 
-### Checkpoint 1
+### Training workflows
 
-`task3.py` trains the scratch CNN.
+`src/fracture_modeling/train_cnn_baseline.py` trains the scratch CNN.
 
 Training setup:
 
@@ -127,7 +137,7 @@ Training setup:
 
 It saves the best checkpoint to `checkpoints/cnn_best.pt` and writes training curves to `results/train_curves_ckpt1.png`.
 
-`task4.py` trains the ResNet-18 model in two phases:
+`src/fracture_modeling/train_resnet_classifier.py` trains the ResNet-18 model in two phases:
 
 - Phase 1: train only the new classification head with the backbone frozen.
 - Phase 2: unfreeze the backbone and fine-tune the full model.
@@ -146,9 +156,9 @@ Training setup:
 
 It saves the best checkpoint to `checkpoints/resnet18_best.pt` and writes comparison plots to `results/train_curves_ckpt1.png` and `results/confusion_matrix_ckpt1.png`.
 
-### Checkpoint 1 final evaluation
+### Final evaluation
 
-`task5.py` loads both best checkpoints and compares them on the test split.
+`src/fracture_modeling/evaluate_classifiers.py` loads both best checkpoints and compares them on the test split.
 
 It produces:
 
@@ -190,7 +200,7 @@ Conclusion from checkpoint 1:
 
 ## Threshold tuning
 
-`src/checkpoint_2/task2.py` tunes the decision threshold on the validation set for the ResNet-18 model.
+`src/fracture_modeling/tune_decision_threshold.py` tunes the decision threshold on the validation set for the ResNet-18 model.
 
 Goal:
 
@@ -230,21 +240,20 @@ The `results/` folder currently contains:
 ## Important implementation notes
 
 - The README is still a template and does not yet describe the actual project in full.
-- `src/checkpoint_2/task4.py` and `src/checkpoint_2/task5.py` are currently empty.
 - The project assumes the dataset is available under `data/` in the expected train/val/test structure.
-- Kaggle credentials are used in `task1.py` for dataset download if the dataset needs to be recreated.
+- Kaggle credentials are used in `download_dataset.py` for dataset download if the dataset needs to be recreated.
 - The code uses `matplotlib` in non-interactive `Agg` mode so plots can be saved in headless environments.
 
 ## If someone is picking this up next
 
 The most useful files to read first are:
 
-- `src/amazing/data.py`
-- `src/amazing/model.py`
-- `src/amazing/resnet_model.py`
-- `src/checkpoint_1/task3.py`
-- `src/checkpoint_1/task4.py`
-- `src/checkpoint_1/task5.py`
-- `src/checkpoint_2/task2.py`
+- `src/fracture_data/datasets.py`
+- `src/fracture_modeling/cnn_model.py`
+- `src/fracture_modeling/resnet_model.py`
+- `src/fracture_modeling/train_cnn_baseline.py`
+- `src/fracture_modeling/train_resnet_classifier.py`
+- `src/fracture_modeling/evaluate_classifiers.py`
+- `src/fracture_modeling/tune_decision_threshold.py`
 
-The main open question is how checkpoint 2 should continue beyond threshold tuning, since the later checkpoint files are empty.
+The main open question is how the triage system should continue beyond threshold tuning and the current web application plus clinical agent workflow.

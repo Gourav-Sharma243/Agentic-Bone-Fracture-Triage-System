@@ -12,10 +12,10 @@ import torch
 from PIL import Image, UnidentifiedImageError
 from torchvision import transforms
 
-from amazing import FractureResNet18
-from amazing.gradcam import GradCAM
-from checkpoint_2.agent import TriageAgent
-from checkpoint_2.mcp_client import SSEMCPClient
+from fracture_modeling import FractureResNet18
+from fracture_modeling.gradcam import GradCAM
+from clinical_agent.triage_agent import TriageAgent
+from clinical_agent.medical_mcp_client import SSEMCPClient
 from .report_generator import generate_triage_report
 
 
@@ -77,7 +77,7 @@ def load_threshold_info() -> dict:
     if not THRESHOLD_JSON.exists():
         raise FileNotFoundError(
             f"Missing threshold file: {THRESHOLD_JSON}. "
-            "Run src/checkpoint_2/task2.py first."
+            "Run src/fracture_modeling/tune_decision_threshold.py first."
         )
 
     with open(THRESHOLD_JSON, "r", encoding="utf-8") as file_handle:
@@ -86,7 +86,7 @@ def load_threshold_info() -> dict:
     if "optimal_threshold" not in threshold_info:
         raise KeyError(
             f"Missing 'optimal_threshold' in {THRESHOLD_JSON}. "
-            "Run src/checkpoint_2/task2.py to regenerate threshold artifacts."
+            "Run src/fracture_modeling/tune_decision_threshold.py to regenerate threshold artifacts."
         )
 
     return threshold_info
@@ -106,7 +106,7 @@ def load_model(device: torch.device) -> tuple[FractureResNet18, float, float]:
     if not RESNET_CKPT.exists():
         raise FileNotFoundError(
             f"Missing checkpoint: {RESNET_CKPT}. "
-            "Run src/checkpoint_1/task4.py first."
+            "Run src/fracture_modeling/train_resnet_classifier.py first."
         )
 
     checkpoint = torch.load(RESNET_CKPT, map_location=device, weights_only=False)
@@ -114,7 +114,7 @@ def load_model(device: torch.device) -> tuple[FractureResNet18, float, float]:
     if "mean" not in checkpoint or "std" not in checkpoint:
         raise KeyError(
             f"Checkpoint {RESNET_CKPT} is missing required 'mean' and 'std' keys. "
-            "Please regenerate the checkpoint with src/checkpoint_1/task4.py."
+            "Please regenerate the checkpoint with src/fracture_modeling/train_resnet_classifier.py."
         )
 
     model = FractureResNet18(

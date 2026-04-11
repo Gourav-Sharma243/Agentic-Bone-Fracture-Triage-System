@@ -1,32 +1,33 @@
-.PHONY: run task1 task2 task3 task4 task5 c2_task2 c2_gradcam
+.PHONY: run download-dataset inspect-dataloaders train-cnn train-resnet evaluate-models tune-threshold generate-gradcam serve-backend serve-demo serve-mcp
 
 PYTHONPATH := src
 export PYTHONPATH
 
-run: task3
+run: train-cnn
 
-task1:
-	python src/checkpoint_1/task1.py
+download-dataset:
+	python src/fracture_data/download_dataset.py
 
-task2:
-	python src/checkpoint_1/task2.py
+inspect-dataloaders:
+	python src/fracture_data/inspect_dataloaders.py
 
-task3:
-	python src/checkpoint_1/task3.py
+train-cnn:
+	python src/fracture_modeling/train_cnn_baseline.py
 
-task4: 
-	python src/checkpoint_1/task4.py
+train-resnet:
+	python src/fracture_modeling/train_resnet_classifier.py
 
-task5: 
-	python src/checkpoint_1/task5.py
+evaluate-models:
+	python src/fracture_modeling/evaluate_classifiers.py
 
-c2_task2:
-	python src/checkpoint_2/task2.py
+tune-threshold:
+	python src/fracture_modeling/tune_decision_threshold.py
 
-c2_gradcam:
-	python src/checkpoint_2/gradcam_demo.py
+generate-gradcam:
+	python src/fracture_modeling/generate_gradcam_examples.py
 
-c2_task4:
-	python src/checkpoint_2/task4.py
-	
-c2_task5:
+serve-webapp:
+	python src/webapp/serve_backend.py
+
+serve-mcp:
+	python src/clinical_agent/medical_mcp_server.py

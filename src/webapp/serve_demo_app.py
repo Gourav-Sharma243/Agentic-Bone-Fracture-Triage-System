@@ -6,14 +6,13 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from fracture_triage import create_app
+from webapp import create_app
 
 
 def main():
     app = create_app()
 
     print("=" * 70)
-    print("Checkpoint 2 - Task 5")
     print("Frontend demo starting...")
     print("Open this in your browser:")
     print("  http://127.0.0.1:5000")

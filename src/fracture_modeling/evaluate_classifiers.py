@@ -1,6 +1,7 @@
-"""Task 5 — Final evaluation and reporting artifacts for Checkpoint 1."""
+"""Evaluate the trained classifiers and generate comparison artifacts."""
 
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,7 +16,12 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from amazing import FractureCNN, FractureResNet18, get_dataloaders
+SRC_DIR = Path(__file__).resolve().parents[1]
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from fracture_data import get_dataloaders
+from fracture_modeling import FractureCNN, FractureResNet18
 
 BATCH_SIZE = 32
 IMAGE_SIZE = (224, 224)
