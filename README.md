@@ -1,17 +1,18 @@
 # SFU CMPT 419 Project (Group 07)
+
 Agentic Bone Fracture Triage (ABFT) is a deep learning and agent-assisted X-ray triage system for binary bone-fracture classification.
 It combines dataset preprocessing, CNN and ResNet-18 training pipelines, threshold tuning, Grad-CAM visualization, and a web application with MCP-backed clinical reference retrieval.
 
 ## Important Links
 
-
 | [Timesheet](https://1sfu-my.sharepoint.com/:x:/r/personal/hamarneh_sfu_ca/Documents/TEACHING/CMPT419_SPRING2026/FOR_STUDENTS/PROJECT_TIMESHEETS/Group_07_Timesheet.xlsx?d=wd0339a3c400c49978be479c8e072e277&csf=1&web=1&e=6efv7P&nav=MTVfezkwRUQ5QjNBLTNGMEUtNDA4OS05QzNBLTQxOUIwMUFGQjBEOH0) | [Slack channel](https://cmpt419spring2026.slack.com/archives/C0AA31YKSH3) | [Overleaf report](https://www.overleaf.com/2111222584frqqbprjgrtb#1cc97a) |
 
 ## Video/demo/GIF
+
 Record a short video (1:40 - 2 minutes maximum) or gif or a simple screen recording or even using PowerPoint with audio or with text, showcasing your work.
 
-
 ## Table of Contents
+
 1. [Demo](#demo)
 
 2. [Installation](#installation)
@@ -30,8 +31,8 @@ Record a short video (1:40 - 2 minutes maximum) or gif or a simple screen record
 
 9. [Notes for Submission](#notes-for-submission)
 
-
 <a name="demo"></a>
+
 ## 1. Example demo
 
 A minimal end-to-end demo to showcase the project:
@@ -77,6 +78,15 @@ This repository contains:
 ├── requirements.txt             # Python dependencies
 └── README.md
 ```
+
+## Hardware and Software
+
+- **Hardware:** Training was performed on consumer-grade hardware with optional CUDA GPU acceleration.
+- **Language:** Python 3.10+
+- **Frameworks:** PyTorch ≥ 2.0, torchvision ≥ 0.15, scikit-learn ≥ 1.3
+- **Web application:** Flask 3.0
+- **MCP server:** `mcp` SDK with FastMCP and Server-Sent Events (SSE) transport
+- **LLM:** Google Gemini 2.5 Flash via the `google-genai` Python SDK
 
 ## Requirements
 
