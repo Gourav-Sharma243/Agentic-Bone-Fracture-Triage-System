@@ -36,12 +36,31 @@ You are also provided with the X-ray image. Examine it carefully to determine:
 - Any visible abnormalities consistent with the model's prediction
 - Use this information to formulate precise, targeted tool queries
 
+CRITICAL QUERY FORMAT RULES:
+
+1. **lookup_icd10**: The ICD-10 API uses word-prefix matching. You MUST use SHORT,
+   SIMPLE queries of 2-3 words maximum. DO NOT use long descriptive phrases.
+   GOOD examples: "fracture radius", "Colles fracture", "fracture ulna",
+                  "fracture wrist", "fracture femur", "fracture humerus"
+   BAD examples:  "fracture of distal radius and ulna",
+                  "pediatric fracture of distal end of radius"
+   If you need codes for multiple bones, make SEPARATE tool calls for each.
+
+2. **search_fda_drugs**: The FDA API searches by DRUG NAME only. You MUST provide
+   an actual medication name, NOT a description of what you want.
+   GOOD examples: "ibuprofen", "acetaminophen", "naproxen", "ketorolac"
+   BAD examples:  "pediatric analgesics for acute fracture pain",
+                  "pain management for bone fractures"
+   For fracture pain, search for common analgesics like "ibuprofen" or "acetaminophen".
+
+3. **search_pubmed**: Use descriptive medical queries as normal.
+
 Instructions:
 1. Decide which tools are relevant for this case. You should almost always use
    ICD-10 and PubMed. Only use FDA drug search if a fracture is detected.
-2. For each tool, formulate a specific, targeted query based on the body region
-   and prediction — NOT generic queries.
-3. If you get ICD-10 codes, think about using them to refine your PubMed search.
+2. For each tool, formulate queries following the CRITICAL QUERY FORMAT RULES above.
+3. For ICD-10, prefer making multiple calls with short queries over one call with a long query.
+4. For FDA drugs, always use a specific drug name (e.g. "ibuprofen", "acetaminophen").
 
 Respond in this exact JSON format (no markdown, no extra text):
 {{
@@ -161,14 +180,17 @@ class TriageAgent:
     def _default_plan(self, context):
         """Fallback plan if LLM response can't be parsed."""
         region = context.get("body_region", "bone")
+        # Simplify region to a short keyword for ICD-10 prefix matching
+        region_short = region.split()[0] if region else "bone"
         is_fracture = context["fracture_probability"] >= context.get("threshold", 0.5)
 
         calls = [
-            {"tool": "lookup_icd10", "arguments": {"query": f"fracture {region}", "max_results": 5}},
+            {"tool": "lookup_icd10", "arguments": {"query": f"fracture {region_short}", "max_results": 5}},
             {"tool": "search_pubmed", "arguments": {"query": f"{region} fracture diagnosis treatment", "max_results": 3}},
         ]
         if is_fracture:
             calls.append({"tool": "search_fda_drugs", "arguments": {"query": "ibuprofen", "limit": 2}})
+            calls.append({"tool": "search_fda_drugs", "arguments": {"query": "acetaminophen", "limit": 2}})
 
         return {"reasoning": "Fallback plan — LLM response unparseable", "body_part": region, "tool_calls": calls}
 

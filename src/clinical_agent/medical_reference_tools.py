@@ -167,26 +167,62 @@ ICD10_URL = "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search"
 def lookup_icd10(query, max_results=5, timeout=10):
     """Look up ICD-10-CM codes for a clinical description.
 
+    The NLM Clinical Tables API uses word-prefix matching, so shorter
+    queries work better.  If the original query returns nothing we
+    automatically retry with progressively simpler versions.
+
     Returns a list of dicts with keys: code, description.
     """
-    params = {
-        "sf": "code,name",
-        "terms": query,
-        "maxList": max_results,
-    }
-    r = requests.get(ICD10_URL, params=params, timeout=timeout)
-    r.raise_for_status()
-    data = r.json()
+    def _fetch(q):
+        params = {
+            "sf": "code,name",
+            "terms": q,
+            "maxList": max_results,
+        }
+        r = requests.get(ICD10_URL, params=params, timeout=timeout)
+        r.raise_for_status()
+        data = r.json()
 
-    codes_list = data[1] if len(data) > 1 else []
-    details = data[3] if len(data) > 3 else []
+        codes_list = data[1] if len(data) > 1 else []
+        details = data[3] if len(data) > 3 else []
 
-    results = []
-    for i, code in enumerate(codes_list):
-        desc = details[i][1] if i < len(details) and len(details[i]) > 1 else "N/A"
-        results.append({"code": code, "description": desc})
+        results = []
+        for i, code in enumerate(codes_list):
+            desc = details[i][1] if i < len(details) and len(details[i]) > 1 else "N/A"
+            results.append({"code": code, "description": desc})
+        return results
 
-    return results
+    # Try the original query first
+    results = _fetch(query)
+    if results:
+        return results
+
+    # Build simpler fallback queries by keeping only key medical words
+    stop_words = {"of", "the", "and", "in", "a", "an", "for", "with", "to", "on", "at", "by"}
+    words = [w for w in query.lower().replace(",", "").split() if w not in stop_words]
+
+    # Try just the significant words (e.g. "fracture distal radius pediatric" → "fracture distal radius")
+    if len(words) > 3:
+        shorter = " ".join(words[:3])
+        results = _fetch(shorter)
+        if results:
+            return results
+
+    # Try just 2 words (e.g. "fracture radius")
+    if len(words) >= 2:
+        two_word = " ".join(words[:2])
+        results = _fetch(two_word)
+        if results:
+            return results
+
+    # Last resort: try reversed 2-word query (e.g. "radius fracture")
+    if len(words) >= 2:
+        reversed_q = " ".join(words[:2][::-1])
+        results = _fetch(reversed_q)
+        if results:
+            return results
+
+    return []
 
 
 FDA_DRUG_URL = "https://api.fda.gov/drug/label.json"
@@ -195,11 +231,16 @@ FDA_DRUG_URL = "https://api.fda.gov/drug/label.json"
 def search_fda_drugs(query, limit=3, timeout=10):
     """Search openFDA for drug label information.
 
+    The *query* should be an actual drug name (e.g. 'ibuprofen'),
+    not a description.  We search both generic_name and brand_name
+    using OR so either field can match.
+
     Returns a list of dicts with keys: brand_name, generic_name,
     indications, warnings, dosage.
     """
+    # Use OR so matching either generic or brand name is sufficient
     params = {
-        "search": f'openfda.generic_name:"{query}"+openfda.brand_name:"{query}"',
+        "search": f'openfda.generic_name:"{query}" OR openfda.brand_name:"{query}"',
         "limit": limit,
     }
     r = requests.get(FDA_DRUG_URL, params=params, timeout=timeout)
