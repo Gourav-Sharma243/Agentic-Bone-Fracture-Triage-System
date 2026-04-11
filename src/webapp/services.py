@@ -1,6 +1,7 @@
 import json
 import base64
 import io
+import logging
 import os
 import uuid
 from datetime import datetime, timezone
@@ -31,6 +32,7 @@ IMAGE_SIZE = (224, 224)
 
 _GRADCAM_BY_MODEL_ID: dict[int, GradCAM] = {}
 _MCP_CLIENT: SSEMCPClient | None = None
+logger = logging.getLogger(__name__)
 
 
 def get_device() -> torch.device:
@@ -48,8 +50,13 @@ def get_mcp_client() -> SSEMCPClient:
     """Singleton SSE MCP client — connects to the MCP server on first use."""
     global _MCP_CLIENT
     if _MCP_CLIENT is None:
+        logger.info("Connecting to MCP server at http://127.0.0.1:8001/sse")
         _MCP_CLIENT = SSEMCPClient(server_url="http://127.0.0.1:8001/sse")
         _MCP_CLIENT.connect()
+        logger.info(
+            "Connected to MCP server with tools: %s",
+            ", ".join(_MCP_CLIENT.tool_names()) or "<none>",
+        )
     return _MCP_CLIENT
 
 
@@ -302,6 +309,17 @@ def run_agent_enrichment(
 ) -> dict:
     """Run the Gemini-powered triage agent via the real MCP client."""
     api_key = os.getenv("GEMINI_API_KEY")
+    analysis_id = uuid.uuid4().hex[:8]
+
+    logger.info(
+        "[agent:%s] Agent enrichment requested predicted_class=%s fracture_probability=%.4f body_part=%s threshold=%.4f gemini_configured=%s",
+        analysis_id,
+        predicted_class,
+        fracture_probability,
+        body_part,
+        threshold_used,
+        bool(api_key),
+    )
 
     if api_key:
         try:
@@ -310,8 +328,9 @@ def run_agent_enrichment(
                 mcp_client=mcp_client,
                 api_key=api_key,
             )
-            return agent.analyze(
+            result = agent.analyze(
                 {
+                    "analysis_id": analysis_id,
                     "fracture_probability": fracture_probability,
                     "predicted_class": predicted_class,
                     "body_region": body_part,
@@ -320,7 +339,26 @@ def run_agent_enrichment(
                 image_b64=image_b64,
                 gradcam_b64=gradcam_b64,
             )
+            logger.info(
+                "[agent:%s] Agent enrichment completed successfully with %d tool call(s)",
+                analysis_id,
+                len(result.get("tool_calls", [])),
+            )
+            return result
         except Exception as exc:
+            error_text = str(exc)
+            lowered_error = error_text.lower()
+            looks_like_rate_limit = any(
+                token in lowered_error
+                for token in ("429", "rate limit", "quota", "resource exhausted")
+            )
+            logger.exception(
+                "[agent:%s] Agent enrichment failed with %s: %s%s",
+                analysis_id,
+                type(exc).__name__,
+                exc,
+                " [possible Gemini rate limit/quota issue]" if looks_like_rate_limit else "",
+            )
             return {
                 "agent_reasoning": "Agent execution failed; using deterministic backend fallback.",
                 "body_part": body_part,
@@ -333,9 +371,16 @@ def run_agent_enrichment(
                     mcp_results={},
                 ),
                 "triage": triage_meta,
-                "error": str(exc),
+                "error": error_text,
+                "error_type": type(exc).__name__,
+                "error_is_rate_limit": looks_like_rate_limit,
+                "analysis_id": analysis_id,
             }
 
+    logger.warning(
+        "[agent:%s] GEMINI_API_KEY is not configured; using deterministic fallback instead of the Gemini agent",
+        analysis_id,
+    )
     return {
         "agent_reasoning": "Gemini API key not configured; using deterministic backend fallback.",
         "body_part": body_part,
@@ -348,6 +393,7 @@ def run_agent_enrichment(
             mcp_results={},
         ),
         "triage": triage_meta,
+        "analysis_id": analysis_id,
     }
 
 

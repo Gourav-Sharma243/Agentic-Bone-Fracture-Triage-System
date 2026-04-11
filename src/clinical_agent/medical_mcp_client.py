@@ -13,6 +13,49 @@ _SERVER_SCRIPT = str(Path(__file__).resolve().parent / "medical_mcp_server.py")
 _PYTHON_EXE = sys.executable
 
 
+def _normalize_mcp_result(raw):
+    """Convert MCP SDK results into JSON-serializable Python objects."""
+    content = getattr(raw, "content", None)
+    is_error = bool(getattr(raw, "isError", False))
+
+    if not content:
+        if hasattr(raw, "model_dump"):
+            return raw.model_dump()
+        return raw
+
+    normalized_parts = []
+    text_parts = []
+
+    for part in content:
+        if hasattr(part, "text"):
+            text = part.text
+            text_parts.append(text)
+            try:
+                normalized_parts.append(json.loads(text))
+            except json.JSONDecodeError:
+                normalized_parts.append(text)
+        elif hasattr(part, "model_dump"):
+            normalized_parts.append(part.model_dump())
+        else:
+            normalized_parts.append(str(part))
+
+    if len(normalized_parts) == 1 and not is_error:
+        return normalized_parts[0]
+
+    if is_error:
+        message = "\n".join(text_parts).strip() or str(normalized_parts)
+        return {
+            "error": message,
+            "is_error": True,
+            "content": normalized_parts,
+        }
+
+    return {
+        "is_error": False,
+        "content": normalized_parts,
+    }
+
+
 class MCPClient:
     """Synchronous wrapper around the async MCP client SDK."""
 
@@ -98,12 +141,7 @@ class MCPClient:
         raw = self._loop.run_until_complete(
             self._async_call_tool(tool_name, kwargs)
         )
-
-        try:
-            text = raw.content[0].text
-            return json.loads(text)
-        except (json.JSONDecodeError, IndexError, AttributeError):
-            return raw
+        return _normalize_mcp_result(raw)
 
     async def _async_call_tool(self, tool_name, arguments):
         return await self._session.call_tool(tool_name, arguments=arguments)
@@ -197,12 +235,7 @@ class SSEMCPClient:
         raw = self._loop.run_until_complete(
             self._async_call_tool(tool_name, kwargs)
         )
-
-        try:
-            text = raw.content[0].text
-            return json.loads(text)
-        except (json.JSONDecodeError, IndexError, AttributeError):
-            return raw
+        return _normalize_mcp_result(raw)
 
     async def _async_call_tool(self, tool_name, arguments):
         return await self._session.call_tool(tool_name, arguments=arguments)

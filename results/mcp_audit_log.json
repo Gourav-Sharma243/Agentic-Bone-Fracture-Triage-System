@@ -723,5 +723,397 @@
       "search_pubmed",
       "search_pubmed"
     ]
+  },
+  {
+    "timestamp": "2026-04-11T01:46:21.486281+00:00",
+    "tool": "ICD-10",
+    "query": "fracture radius",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 449.6
+  },
+  {
+    "timestamp": "2026-04-11T01:46:21.774215+00:00",
+    "tool": "ICD-10",
+    "query": "fracture ulna",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 273.1
+  },
+  {
+    "timestamp": "2026-04-11T01:46:22.670404+00:00",
+    "tool": "PubMed",
+    "query": "pediatric distal radius fracture management buckle",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 891.5
+  },
+  {
+    "request_id": "9c75cbed-1d17-415e-a6d9-70e0108b7daf",
+    "timestamp_utc": "2026-04-11T01:46:22.680180+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "ec806ebc-4a96-40ea-8139-9f5d52a2580a",
+    "timestamp_utc": "2026-04-11T01:49:28.576998+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "6747eda4-565e-4a89-8c49-381da24bf3d8",
+    "timestamp_utc": "2026-04-11T01:52:00.059151+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "001.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 4e-06,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "request_id": "3df457e0-c624-417a-a279-f8ca65a03fa2",
+    "timestamp_utc": "2026-04-11T01:54:09.858906+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "1-rotated1-rotated3-rotated3 - Copy.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "timestamp": "2026-04-11T01:56:41.263241+00:00",
+    "tool": "PubMed",
+    "query": "lateral knee X-ray evaluation non-fracture",
+    "status": "success",
+    "response_summary": "Returned 2 result(s)",
+    "elapsed_ms": 815.1
+  },
+  {
+    "timestamp": "2026-04-11T01:56:41.982600+00:00",
+    "tool": "PubMed",
+    "query": "management of acute knee pain negative radiograph",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 710.9
+  },
+  {
+    "timestamp": "2026-04-11T01:56:42.352703+00:00",
+    "tool": "ICD-10",
+    "query": "knee pain",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 361.5
+  },
+  {
+    "timestamp": "2026-04-11T01:56:42.601745+00:00",
+    "tool": "ICD-10",
+    "query": "knee injury",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 239.3
+  },
+  {
+    "request_id": "8e00ccb4-1a09-4531-93e2-4d6e79a03ec7",
+    "timestamp_utc": "2026-04-11T01:56:50.403389+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "01.png",
+    "predicted_class": "not fractured",
+    "fracture_probability": 4e-06,
+    "threshold_used": 0.95282,
+    "triage_level": "normal",
+    "body_part": "knee",
+    "mcp_tools_called": [
+      "search_pubmed",
+      "search_pubmed",
+      "lookup_icd10",
+      "lookup_icd10"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T01:57:24.199296+00:00",
+    "tool": "ICD-10",
+    "query": "fracture radius",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 288.3
+  },
+  {
+    "timestamp": "2026-04-11T01:57:24.477457+00:00",
+    "tool": "ICD-10",
+    "query": "fracture ulna",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 255.4
+  },
+  {
+    "timestamp": "2026-04-11T01:57:25.725963+00:00",
+    "tool": "PubMed",
+    "query": "pediatric distal radius fracture management",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1237.5
+  },
+  {
+    "request_id": "3bd291d6-dd4a-46c6-87d5-0506fd293be3",
+    "timestamp_utc": "2026-04-11T01:57:25.735456+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "82-rotated2-rotated1-rotated3.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.999975,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "unknown",
+    "mcp_tools_called": []
+  },
+  {
+    "timestamp": "2026-04-11T01:59:44.277949+00:00",
+    "tool": "ICD-10",
+    "query": "fracture radius",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 317.5
+  },
+  {
+    "timestamp": "2026-04-11T01:59:44.536374+00:00",
+    "tool": "ICD-10",
+    "query": "fracture ulna",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 244.1
+  },
+  {
+    "timestamp": "2026-04-11T01:59:44.876002+00:00",
+    "tool": "ICD-10",
+    "query": "Colles fracture",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 333.7
+  },
+  {
+    "timestamp": "2026-04-11T01:59:45.976648+00:00",
+    "tool": "PubMed",
+    "query": "management of distal radius and ulna fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 1091.2
+  },
+  {
+    "request_id": "52a10ae7-6464-477b-8aec-357f3a9d0048",
+    "timestamp_utc": "2026-04-11T01:59:54.882172+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "81-rotated3-rotated3-rotated1.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 1.0,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "wrist",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T02:03:02.130084+00:00",
+    "tool": "ICD-10",
+    "query": "fracture radius",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 342.9
+  },
+  {
+    "timestamp": "2026-04-11T02:03:02.455720+00:00",
+    "tool": "ICD-10",
+    "query": "fracture ulna",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 307.7
+  },
+  {
+    "timestamp": "2026-04-11T02:03:03.678451+00:00",
+    "tool": "PubMed",
+    "query": "management of pediatric distal radius and ulna fractures",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 1213.8
+  },
+  {
+    "timestamp": "2026-04-11T02:03:03.998189+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 1 result(s)",
+    "elapsed_ms": 314.1
+  },
+  {
+    "timestamp": "2026-04-11T02:03:04.167720+00:00",
+    "tool": "FDA-Drug",
+    "query": "acetaminophen",
+    "status": "success",
+    "response_summary": "Returned 1 result(s)",
+    "elapsed_ms": 159.8
+  },
+  {
+    "request_id": "c0a2d568-f3bb-41b1-81d8-365fa38d8ff3",
+    "timestamp_utc": "2026-04-11T02:03:15.226215+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "9-rotated3-rotated2.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.99998,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "distal radius and ulna (wrist)",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T02:03:48.958015+00:00",
+    "tool": "ICD-10",
+    "query": "fracture radius",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 344.3
+  },
+  {
+    "timestamp": "2026-04-11T02:03:49.215464+00:00",
+    "tool": "ICD-10",
+    "query": "fracture ulna",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 246.5
+  },
+  {
+    "timestamp": "2026-04-11T02:03:50.032733+00:00",
+    "tool": "PubMed",
+    "query": "pediatric distal radius and ulna fracture management",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 809.8
+  },
+  {
+    "timestamp": "2026-04-11T02:03:50.189936+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 1 result(s)",
+    "elapsed_ms": 147.4
+  },
+  {
+    "timestamp": "2026-04-11T02:03:50.392227+00:00",
+    "tool": "FDA-Drug",
+    "query": "acetaminophen",
+    "status": "success",
+    "response_summary": "Returned 1 result(s)",
+    "elapsed_ms": 196.7
+  },
+  {
+    "request_id": "6419d8b5-7222-4d9f-8fcd-840cfea8ba96",
+    "timestamp_utc": "2026-04-11T02:03:59.603136+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "9-rotated3-rotated2.jpg",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.99998,
+    "threshold_used": 0.95282,
+    "triage_level": "fracture",
+    "body_part": "wrist",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs",
+      "search_fda_drugs"
+    ]
+  },
+  {
+    "timestamp": "2026-04-11T02:04:38.545127+00:00",
+    "tool": "ICD-10",
+    "query": "fracture tibia",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 378.1
+  },
+  {
+    "timestamp": "2026-04-11T02:04:38.847328+00:00",
+    "tool": "ICD-10",
+    "query": "fracture fibula",
+    "status": "success",
+    "response_summary": "Returned 5 result(s)",
+    "elapsed_ms": 290.4
+  },
+  {
+    "timestamp": "2026-04-11T02:04:39.717633+00:00",
+    "tool": "PubMed",
+    "query": "management of distal tibia and fibula fractures",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 861.0
+  },
+  {
+    "timestamp": "2026-04-11T02:04:40.059302+00:00",
+    "tool": "FDA-Drug",
+    "query": "ibuprofen",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 331.3
+  },
+  {
+    "timestamp": "2026-04-11T02:04:40.225406+00:00",
+    "tool": "FDA-Drug",
+    "query": "acetaminophen",
+    "status": "success",
+    "response_summary": "Returned 3 result(s)",
+    "elapsed_ms": 154.9
+  },
+  {
+    "request_id": "f94469f8-21d4-49b5-b286-652a59b8cfb8",
+    "timestamp_utc": "2026-04-11T02:04:51.055149+00:00",
+    "endpoint": "/api/analyze",
+    "status": "success",
+    "image_filename": "fracture.jpeg",
+    "predicted_class": "fractured",
+    "fracture_probability": 0.672212,
+    "threshold_used": 0.95282,
+    "triage_level": "borderline",
+    "body_part": "ankle",
+    "mcp_tools_called": [
+      "lookup_icd10",
+      "lookup_icd10",
+      "search_pubmed",
+      "search_fda_drugs",
+      "search_fda_drugs"
+    ]
   }
 ]

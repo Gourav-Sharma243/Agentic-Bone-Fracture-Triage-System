@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 import sys
@@ -10,8 +11,20 @@ if str(SRC_DIR) not in sys.path:
 from webapp import create_app
 
 
+def configure_logging() -> None:
+    """Send application logs to the terminal with timestamps and module names."""
+    level_name = os.getenv("FRACTURE_TRIAGE_LOG_LEVEL", "INFO").upper()
+    level = getattr(logging, level_name, logging.INFO)
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
+        force=True,
+    )
+
+
 def main():
     """Initialize and run the frontend application server."""
+    configure_logging()
     host = os.getenv("FRACTURE_TRIAGE_HOST", "0.0.0.0")
     port = int(os.getenv("FRACTURE_TRIAGE_PORT", "5000"))
     debug = os.getenv("FRACTURE_TRIAGE_DEBUG", "true").lower() == "true"

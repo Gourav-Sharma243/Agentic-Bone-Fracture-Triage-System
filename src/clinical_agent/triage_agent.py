@@ -2,6 +2,7 @@
 
 import base64
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -17,6 +18,35 @@ if _ENV_FILE.exists():
 
 from google import genai
 from google.genai import types
+
+
+logger = logging.getLogger(__name__)
+
+_TOOL_ARGUMENT_ALIASES = {
+    "lookup_icd10": {
+        "term": "query",
+        "search_term": "query",
+        "limit": "max_results",
+    },
+    "search_pubmed": {
+        "term": "query",
+        "search_term": "query",
+        "limit": "max_results",
+    },
+    "search_fda_drugs": {
+        "drug_name": "query",
+        "drug": "query",
+        "name": "query",
+        "medication": "query",
+        "max_results": "limit",
+    },
+}
+
+_TOOL_ALLOWED_ARGUMENTS = {
+    "lookup_icd10": {"query", "max_results"},
+    "search_pubmed": {"query", "max_results"},
+    "search_fda_drugs": {"query", "limit"},
+}
 
 
 PLANNING_PROMPT = """\
@@ -52,6 +82,9 @@ CRITICAL QUERY FORMAT RULES:
    BAD examples:  "pediatric analgesics for acute fracture pain",
                   "pain management for bone fractures"
    For fracture pain, search for common analgesics like "ibuprofen" or "acetaminophen".
+   IMPORTANT: the JSON arguments for this tool must use the exact key "query",
+   not "drug_name". Example:
+   {{"tool": "search_fda_drugs", "arguments": {{"query": "ibuprofen", "limit": 2}}}}
 
 3. **search_pubmed**: Use descriptive medical queries as normal.
 
@@ -61,6 +94,10 @@ Instructions:
 2. For each tool, formulate queries following the CRITICAL QUERY FORMAT RULES above.
 3. For ICD-10, prefer making multiple calls with short queries over one call with a long query.
 4. For FDA drugs, always use a specific drug name (e.g. "ibuprofen", "acetaminophen").
+5. Use these exact argument names:
+   - lookup_icd10: "query", optional "max_results"
+   - search_pubmed: "query", optional "max_results"
+   - search_fda_drugs: "query", optional "limit"
 
 Respond in this exact JSON format (no markdown, no extra text):
 {{
@@ -127,6 +164,36 @@ def _build_image_part(image_b64: str) -> types.Part:
     return types.Part.from_bytes(data=image_bytes, mime_type="image/png")
 
 
+def _stringify_tool_result(data) -> str:
+    """Render tool results safely for the synthesis prompt."""
+    if hasattr(data, "model_dump"):
+        data = data.model_dump()
+
+    try:
+        return json.dumps(data, indent=2, default=str)[:2000]
+    except TypeError:
+        return str(data)[:2000]
+
+
+def _normalize_tool_arguments(tool_name: str, arguments: dict) -> dict:
+    """Map common LLM argument aliases onto the MCP tool's real schema."""
+    alias_map = _TOOL_ARGUMENT_ALIASES.get(tool_name, {})
+    allowed_args = _TOOL_ALLOWED_ARGUMENTS.get(tool_name)
+
+    normalized = {}
+    for key, value in arguments.items():
+        normalized_key = alias_map.get(key, key)
+        normalized[normalized_key] = value
+
+    if allowed_args is not None:
+        normalized = {
+            key: value for key, value in normalized.items()
+            if key in allowed_args
+        }
+
+    return normalized
+
+
 class TriageAgent:
     """Gemini-powered agent that plans MCP tool calls and synthesizes reports."""
 
@@ -144,8 +211,16 @@ class TriageAgent:
     def _plan_tool_calls(self, context, image_b64=None):
         """Ask the LLM which tools to call and with what queries."""
         tools_info = self.mcp.available_tools()
+        analysis_id = context.get("analysis_id", "unknown")
         tools_desc = "\n".join(
             f"- {t['name']}: {t['description']}" for t in tools_info
+        )
+
+        logger.info(
+            "[agent:%s] Planning tool calls with Gemini model=%s and %d available MCP tools",
+            analysis_id,
+            self.model_name,
+            len(tools_info),
         )
 
         prompt_text = PLANNING_PROMPT.format(
@@ -173,7 +248,18 @@ class TriageAgent:
         try:
             plan = json.loads(text)
         except json.JSONDecodeError:
+            logger.warning(
+                "[agent:%s] Gemini planning response was not valid JSON; using fallback plan",
+                analysis_id,
+            )
             plan = self._default_plan(context)
+
+        logger.info(
+            "[agent:%s] Planning complete: body_part=%s tool_calls=%d",
+            analysis_id,
+            plan.get("body_part", context.get("body_region", "unspecified")),
+            len(plan.get("tool_calls", [])),
+        )
 
         return plan
 
@@ -197,18 +283,55 @@ class TriageAgent:
     def _execute_plan(self, plan):
         """Execute each tool call in the plan via the MCP client."""
         results = {}
+        analysis_id = plan.get("analysis_id", "unknown")
         for call in plan.get("tool_calls", []):
             tool_name = call["tool"]
             arguments = call.get("arguments", {})
+            normalized_arguments = _normalize_tool_arguments(tool_name, arguments)
             try:
-                result = self.mcp.call_tool(tool_name, **arguments)
+                if normalized_arguments != arguments:
+                    logger.info(
+                        "[agent:%s] Normalized MCP tool=%s arguments from %s to %s",
+                        analysis_id,
+                        tool_name,
+                        arguments,
+                        normalized_arguments,
+                    )
+                logger.info(
+                    "[agent:%s] Calling MCP tool=%s arguments=%s",
+                    analysis_id,
+                    tool_name,
+                    normalized_arguments,
+                )
+                result = self.mcp.call_tool(tool_name, **normalized_arguments)
                 results[tool_name] = result
+                if isinstance(result, dict) and (result.get("error") or result.get("is_error")):
+                    logger.warning(
+                        "[agent:%s] MCP tool=%s returned an error payload: %s",
+                        analysis_id,
+                        tool_name,
+                        result.get("error", "unknown MCP error"),
+                    )
+                else:
+                    logger.info(
+                        "[agent:%s] MCP tool=%s completed successfully",
+                        analysis_id,
+                        tool_name,
+                    )
             except Exception as exc:
+                logger.exception(
+                    "[agent:%s] MCP tool=%s failed with %s: %s",
+                    analysis_id,
+                    tool_name,
+                    type(exc).__name__,
+                    exc,
+                )
                 results[tool_name] = {"error": str(exc)}
         return results
 
     def _synthesize_report(self, context, tool_results, image_b64=None, gradcam_b64=None):
         """Ask the LLM to write a clinical report from the tool results."""
+        analysis_id = context.get("analysis_id", "unknown")
         triage = _triage_priority(
             context["fracture_probability"],
             context.get("threshold", 0.5),
@@ -217,7 +340,7 @@ class TriageAgent:
         results_text = ""
         for tool_name, data in tool_results.items():
             results_text += f"\n### {tool_name}\n"
-            results_text += json.dumps(data, indent=2)[:2000]
+            results_text += _stringify_tool_result(data)
             results_text += "\n"
 
         prompt_text = SYNTHESIS_PROMPT.format(
@@ -238,6 +361,11 @@ class TriageAgent:
         response = self.client.models.generate_content(
             model=self.model_name, contents=contents,
         )
+        logger.info(
+            "[agent:%s] Report synthesis completed with Gemini model=%s",
+            analysis_id,
+            self.model_name,
+        )
         return response.text.strip()
 
     def analyze(self, context, image_b64=None, gradcam_b64=None):
@@ -257,7 +385,16 @@ class TriageAgent:
         dict with agent_reasoning, body_part, tool_calls, tool_results,
         clinical_report, and triage.
         """
+        analysis_id = context.get("analysis_id", "unknown")
+        logger.info(
+            "[agent:%s] Starting analysis predicted_class=%s fracture_probability=%.4f threshold=%.4f",
+            analysis_id,
+            context.get("predicted_class", "unknown"),
+            context.get("fracture_probability", 0.0),
+            context.get("threshold", 0.5),
+        )
         plan = self._plan_tool_calls(context, image_b64=image_b64)
+        plan["analysis_id"] = analysis_id
 
         body_part = plan.get("body_part", context.get("body_region", "unspecified"))
 
