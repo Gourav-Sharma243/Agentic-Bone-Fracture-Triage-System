@@ -1,4 +1,4 @@
-.PHONY: run download-dataset inspect-dataloaders train-cnn train-resnet evaluate-models tune-threshold generate-gradcam serve-backend serve-demo serve-mcp
+.PHONY: run download-dataset download-checkpoints inspect-dataloaders train-cnn train-resnet evaluate-models tune-threshold generate-gradcam serve-webapp serve-mcp
 
 PYTHONPATH := src
 export PYTHONPATH
@@ -7,6 +7,9 @@ run: train-cnn
 
 download-dataset:
 	python src/fracture_data/download_dataset.py
+
+download-checkpoints:
+	python scripts/download_checkpoints.py
 
 inspect-dataloaders:
 	python src/fracture_data/inspect_dataloaders.py

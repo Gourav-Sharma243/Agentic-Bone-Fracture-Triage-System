@@ -164,3 +164,5 @@ data/
 
 # Model checkpoints
 checkpoints/
+
+.DS_Store
