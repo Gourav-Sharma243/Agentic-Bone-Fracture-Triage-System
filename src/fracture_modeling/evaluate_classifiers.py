@@ -1,5 +1,3 @@
-"""Evaluate the trained classifiers and generate comparison artifacts."""
-
 from pathlib import Path
 import sys
 
@@ -60,7 +58,6 @@ def run_inference(model, loader, device):
         probs = torch.softmax(outputs, dim=1)
         pred_labels = torch.argmax(probs, dim=1)
 
-        # probability of the "fractured" class = class index 1
         fracture_probs = probs[:, 1]
 
         all_labels.extend(labels.numpy().tolist())

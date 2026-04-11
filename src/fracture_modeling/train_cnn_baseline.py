@@ -1,5 +1,3 @@
-"""Train the scratch CNN baseline on the bone-fracture dataset."""
-
 import os
 from pathlib import Path
 import sys

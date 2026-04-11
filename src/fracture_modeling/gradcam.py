@@ -9,11 +9,6 @@ from matplotlib import cm
 
 
 class GradCAM:
-    """Grad-CAM visualizer for convolutional classifiers.
-
-    The default target layer matches the last residual block in the project's
-    ResNet-18 wrapper: ``model.backbone.layer4[-1]``.
-    """
 
     def __init__(self, model, target_layer=None):
         self.model = model
@@ -52,20 +47,6 @@ class GradCAM:
 
     @torch.enable_grad()
     def generate_heatmap(self, image_tensor, target_class=None):
-        """Generate a normalized Grad-CAM heatmap for a single image tensor.
-
-        Parameters
-        ----------
-        image_tensor : torch.Tensor
-            Shape ``(1, C, H, W)``.
-        target_class : int | None
-            Class to explain. Defaults to the model's predicted class.
-
-        Returns
-        -------
-        tuple[np.ndarray, int, float]
-            ``(heatmap, class_index, class_probability)``.
-        """
         if image_tensor.ndim != 4 or image_tensor.size(0) != 1:
             raise ValueError("image_tensor must have shape (1, C, H, W)")
 
@@ -111,7 +92,6 @@ class GradCAM:
 
     @staticmethod
     def overlay_heatmap(original_image, heatmap, alpha=0.4, cmap_name="jet"):
-        """Blend a heatmap onto an image and return an RGB uint8 array."""
         base = np.asarray(original_image)
         cam = np.asarray(heatmap, dtype=np.float32)
 

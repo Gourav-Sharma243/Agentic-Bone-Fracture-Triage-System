@@ -1,6 +1,3 @@
-"""Report generator — orchestrates model inference, Grad-CAM, and the
-LLM-powered MCP Agent into a single triage report."""
-
 import base64
 import io
 import os
@@ -15,7 +12,6 @@ from clinical_agent.triage_agent import TriageAgent
 
 
 def _preprocess_image(image_path, image_size=(224, 224), mean=0.5, std=0.25):
-    """Load and preprocess an X-ray image for inference."""
     img = Image.open(image_path).convert("L")
     original_np = np.array(img.resize(image_size))
 
@@ -29,7 +25,6 @@ def _preprocess_image(image_path, image_size=(224, 224), mean=0.5, std=0.25):
 
 
 def _numpy_to_base64_png(arr):
-    """Convert a numpy array (image) to a base64-encoded PNG string."""
     img = Image.fromarray(arr)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
@@ -49,10 +44,6 @@ def generate_triage_report(
     class_names=None,
     gemini_api_key=None,
 ):
-    """Generate a full triage report for a single X-ray image.
-
-    Orchestrates: preprocess → inference → Grad-CAM → agent.analyze() → report.
-    """
     if class_names is None:
         class_names = ["not fractured", "fractured"]
 

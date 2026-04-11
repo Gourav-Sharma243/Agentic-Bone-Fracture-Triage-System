@@ -47,7 +47,6 @@ def get_gradcam(model: FractureResNet18) -> GradCAM:
 
 
 def get_mcp_client() -> SSEMCPClient:
-    """Singleton SSE MCP client — connects to the MCP server on first use."""
     global _MCP_CLIENT
     if _MCP_CLIENT is None:
         logger.info("Connecting to MCP server at http://127.0.0.1:8001/sse")
@@ -61,7 +60,6 @@ def get_mcp_client() -> SSEMCPClient:
 
 
 def check_mcp_server() -> dict:
-    """Probe the MCP SSE endpoint so the frontend can report real status."""
     try:
         response = requests.get(
             "http://127.0.0.1:8001/sse",
@@ -228,7 +226,6 @@ def _image_to_data_url(image_array: np.ndarray) -> str:
 
 
 def _image_to_b64(image_array: np.ndarray) -> str:
-    """Convert numpy array to a plain base64 string (no data-URL prefix)."""
     image = Image.fromarray(image_array)
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
@@ -307,7 +304,6 @@ def run_agent_enrichment(
     image_b64: str | None = None,
     gradcam_b64: str | None = None,
 ) -> dict:
-    """Run the Gemini-powered triage agent via the real MCP client."""
     api_key = os.getenv("GEMINI_API_KEY")
     analysis_id = uuid.uuid4().hex[:8]
 

@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 import sys
 
-# Ensure the 'src' directory is in the Python path to allow package imports
 SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -12,7 +11,6 @@ from webapp import create_app
 
 
 def configure_logging() -> None:
-    """Send application logs to the terminal with timestamps and module names."""
     level_name = os.getenv("FRACTURE_TRIAGE_LOG_LEVEL", "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
     logging.basicConfig(
@@ -23,7 +21,6 @@ def configure_logging() -> None:
 
 
 def main():
-    """Initialize and run the frontend application server."""
     configure_logging()
     host = os.getenv("FRACTURE_TRIAGE_HOST", "0.0.0.0")
     port = int(os.getenv("FRACTURE_TRIAGE_PORT", "5000"))

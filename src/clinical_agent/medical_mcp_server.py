@@ -1,5 +1,3 @@
-"""MCP Server — exposes PubMed, ICD-10, and FDA as discoverable MCP tools."""
-
 import json
 import sys
 import time
@@ -35,7 +33,6 @@ _audit = AuditLogger()
 
 @mcp.tool()
 def search_pubmed(query: str, max_results: int = 3) -> str:
-    """Search PubMed for peer-reviewed medical literature about fractures."""
     t0 = time.perf_counter()
     try:
         results = _search_pubmed(query, max_results=max_results)
@@ -50,7 +47,6 @@ def search_pubmed(query: str, max_results: int = 3) -> str:
 
 @mcp.tool()
 def lookup_icd10(query: str, max_results: int = 5) -> str:
-    """Look up ICD-10-CM diagnosis codes for fracture descriptions."""
     t0 = time.perf_counter()
     try:
         results = _lookup_icd10(query, max_results=max_results)
@@ -65,7 +61,6 @@ def lookup_icd10(query: str, max_results: int = 5) -> str:
 
 @mcp.tool()
 def search_fda_drugs(query: str, limit: int = 3) -> str:
-    """Search openFDA for drug label information relevant to fracture care."""
     t0 = time.perf_counter()
     try:
         results = _search_fda_drugs(query, limit=limit)
@@ -80,7 +75,6 @@ def search_fda_drugs(query: str, limit: int = 3) -> str:
 
 @mcp.resource("config://tool-registry")
 def get_tool_registry() -> str:
-    """Returns the full tool registry with schemas and descriptions."""
     return json.dumps(TOOL_REGISTRY, indent=2)
 
 

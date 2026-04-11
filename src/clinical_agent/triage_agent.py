@@ -1,5 +1,3 @@
-"""Level 3 — LLM-powered Triage Agent using Gemini + MCP tools."""
-
 import base64
 import json
 import logging
@@ -157,7 +155,6 @@ def _triage_priority(fracture_prob, threshold):
 
 
 def _build_image_part(image_b64: str) -> types.Part:
-    """Convert a base64-encoded PNG string to a Gemini inline image Part."""
     if "," in image_b64:
         image_b64 = image_b64.split(",", 1)[1]
     image_bytes = base64.b64decode(image_b64)
@@ -165,7 +162,6 @@ def _build_image_part(image_b64: str) -> types.Part:
 
 
 def _stringify_tool_result(data) -> str:
-    """Render tool results safely for the synthesis prompt."""
     if hasattr(data, "model_dump"):
         data = data.model_dump()
 
@@ -176,7 +172,6 @@ def _stringify_tool_result(data) -> str:
 
 
 def _normalize_tool_arguments(tool_name: str, arguments: dict) -> dict:
-    """Map common LLM argument aliases onto the MCP tool's real schema."""
     alias_map = _TOOL_ARGUMENT_ALIASES.get(tool_name, {})
     allowed_args = _TOOL_ALLOWED_ARGUMENTS.get(tool_name)
 
@@ -195,7 +190,6 @@ def _normalize_tool_arguments(tool_name: str, arguments: dict) -> dict:
 
 
 class TriageAgent:
-    """Gemini-powered agent that plans MCP tool calls and synthesizes reports."""
 
     def __init__(self, mcp_client, api_key=None, model_name="gemini-3-flash-preview"):
         self.mcp = mcp_client
@@ -209,7 +203,6 @@ class TriageAgent:
         self.model_name = model_name
 
     def _plan_tool_calls(self, context, image_b64=None):
-        """Ask the LLM which tools to call and with what queries."""
         tools_info = self.mcp.available_tools()
         analysis_id = context.get("analysis_id", "unknown")
         tools_desc = "\n".join(
@@ -264,9 +257,7 @@ class TriageAgent:
         return plan
 
     def _default_plan(self, context):
-        """Fallback plan if LLM response can't be parsed."""
         region = context.get("body_region", "bone")
-        # Simplify region to a short keyword for ICD-10 prefix matching
         region_short = region.split()[0] if region else "bone"
         is_fracture = context["fracture_probability"] >= context.get("threshold", 0.5)
 
@@ -281,7 +272,6 @@ class TriageAgent:
         return {"reasoning": "Fallback plan — LLM response unparseable", "body_part": region, "tool_calls": calls}
 
     def _execute_plan(self, plan):
-        """Execute each tool call in the plan via the MCP client."""
         results = {}
         analysis_id = plan.get("analysis_id", "unknown")
         for call in plan.get("tool_calls", []):
@@ -330,7 +320,6 @@ class TriageAgent:
         return results
 
     def _synthesize_report(self, context, tool_results, image_b64=None, gradcam_b64=None):
-        """Ask the LLM to write a clinical report from the tool results."""
         analysis_id = context.get("analysis_id", "unknown")
         triage = _triage_priority(
             context["fracture_probability"],
@@ -369,22 +358,6 @@ class TriageAgent:
         return response.text.strip()
 
     def analyze(self, context, image_b64=None, gradcam_b64=None):
-        """Full agent loop: plan → execute → synthesize.
-
-        Parameters
-        ----------
-        context : dict with fracture_probability, predicted_class,
-                  and optionally body_region, threshold.
-        image_b64 : str | None
-            Base64-encoded PNG of the original X-ray image.
-        gradcam_b64 : str | None
-            Base64-encoded PNG of the Grad-CAM overlay image.
-
-        Returns
-        -------
-        dict with agent_reasoning, body_part, tool_calls, tool_results,
-        clinical_report, and triage.
-        """
         analysis_id = context.get("analysis_id", "unknown")
         logger.info(
             "[agent:%s] Starting analysis predicted_class=%s fracture_probability=%.4f threshold=%.4f",
